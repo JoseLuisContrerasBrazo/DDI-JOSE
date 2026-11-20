@@ -1,7 +1,7 @@
-
 /**
  * Netherwave ERP — entrega estática y multimedia con Express.
  */
+
 "use strict";
 
 require("dotenv").config();
@@ -56,7 +56,6 @@ app.get("/api/db-health", async (req, res) => {
             database: "Oracle",
             message: result.rows[0][0]
         });
-
     } catch (error) {
         console.error("[Oracle]", error);
 
@@ -64,7 +63,6 @@ app.get("/api/db-health", async (req, res) => {
             status: "error",
             message: "No se pudo conectar con Oracle."
         });
-
     } finally {
         if (connection) await connection.close();
     }
@@ -93,7 +91,6 @@ app.get("/api/db/tables", async (req, res) => {
             total: result.rows.length,
             tablas: result.rows.map(row => row[0])
         });
-
     } catch (error) {
         console.error("[Oracle tablas]", error);
 
@@ -101,7 +98,6 @@ app.get("/api/db/tables", async (req, res) => {
             status: "error",
             message: "No se pudieron consultar las tablas."
         });
-
     } finally {
         if (connection) await connection.close();
     }
@@ -141,13 +137,565 @@ app.get("/api/db/structure", async (req, res) => {
                 permiteNulos: row[4]
             }))
         });
-
     } catch (error) {
         console.error("[Oracle estructura]", error);
 
         res.status(500).json({
             status: "error",
             message: "No se pudo consultar la estructura."
+        });
+    } finally {
+        if (connection) await connection.close();
+    }
+});
+
+// ==========================================
+// ORACLE - CRUD DE CLIENTES
+// ==========================================
+
+// GET: listar clientes
+app.get("/api/clientes", async (req, res) => {
+    let connection;
+
+    try {
+        connection = await getConnection();
+
+        const result = await connection.execute(`
+            SELECT
+                CLIENTE_ID,
+                RAZON_SOCIAL,
+                CIF_NIF,
+                EMAIL,
+                TELEFONO,
+                DIRECCION,
+                SECTOR,
+                ESTADO
+            FROM CLIENTE
+            ORDER BY CLIENTE_ID DESC
+        `);
+
+        res.set("Cache-Control", "no-store");
+
+        const clientes = result.rows.map(row => ({
+            cliente_id: row[0],
+            razon_social: row[1],
+            cif_nif: row[2],
+            email: row[3],
+            telefono: row[4],
+            direccion: row[5],
+            sector: row[6],
+            estado: row[7]
+        }));
+
+        res.json({
+            status: "ok",
+            total: clientes.length,
+            clientes
+        });
+    } catch (error) {
+        console.error("[Oracle clientes GET]", error);
+
+        res.status(500).json({
+            status: "error",
+            message: "No se pudieron consultar los clientes."
+        });
+    } finally {
+        if (connection) await connection.close();
+    }
+});
+
+// POST: crear cliente
+app.post("/api/clientes", async (req, res) => {
+    let connection;
+
+    try {
+        const {
+            razon_social,
+            cif_nif,
+            email,
+            telefono,
+            direccion,
+            sector,
+            estado
+        } = req.body;
+
+        if (typeof razon_social !== "string" || !razon_social.trim()) {
+            return res.status(400).json({
+                error: "La razón social es obligatoria."
+            });
+        }
+
+        if (typeof estado !== "string" || !estado.trim()) {
+            return res.status(400).json({
+                error: "El estado es obligatorio."
+            });
+        }
+
+        connection = await getConnection();
+
+        await connection.execute(`
+            INSERT INTO CLIENTE (
+                RAZON_SOCIAL,
+                CIF_NIF,
+                EMAIL,
+                TELEFONO,
+                DIRECCION,
+                SECTOR,
+                ESTADO
+            ) VALUES (
+                :razon_social,
+                :cif_nif,
+                :email,
+                :telefono,
+                :direccion,
+                :sector,
+                :estado
+            )
+        `, {
+            razon_social: razon_social.trim(),
+            cif_nif: typeof cif_nif === "string" && cif_nif.trim() ? cif_nif.trim() : null,
+            email: typeof email === "string" && email.trim() ? email.trim() : null,
+            telefono: typeof telefono === "string" && telefono.trim() ? telefono.trim() : null,
+            direccion: typeof direccion === "string" && direccion.trim() ? direccion.trim() : null,
+            sector: typeof sector === "string" && sector.trim() ? sector.trim() : null,
+            estado: estado.trim()
+        }, {
+            autoCommit: true
+        });
+
+        res.status(201).json({
+            status: "ok",
+            message: "Cliente creado correctamente."
+        });
+    } catch (error) {
+        console.error("[Oracle clientes POST]", error);
+
+        if (error.errorNum === 1) {
+            return res.status(409).json({
+                error: "Ya existe un cliente con ese CIF/NIF."
+            });
+        }
+
+        res.status(500).json({
+            error: "No se pudo crear el cliente."
+        });
+    } finally {
+        if (connection) await connection.close();
+    }
+});
+
+// PUT: actualizar cliente
+app.put("/api/clientes/:id", async (req, res) => {
+    let connection;
+
+    try {
+        const id = Number(req.params.id);
+
+        if (!Number.isSafeInteger(id) || id <= 0) {
+            return res.status(400).json({
+                error: "El identificador del cliente no es válido."
+            });
+        }
+
+        const {
+            razon_social,
+            cif_nif,
+            email,
+            telefono,
+            direccion,
+            sector,
+            estado
+        } = req.body;
+
+        if (typeof razon_social !== "string" || !razon_social.trim()) {
+            return res.status(400).json({
+                error: "La razón social es obligatoria."
+            });
+        }
+
+        if (typeof estado !== "string" || !estado.trim()) {
+            return res.status(400).json({
+                error: "El estado es obligatorio."
+            });
+        }
+
+        connection = await getConnection();
+
+        const result = await connection.execute(`
+            UPDATE CLIENTE
+            SET
+                RAZON_SOCIAL = :razon_social,
+                CIF_NIF = :cif_nif,
+                EMAIL = :email,
+                TELEFONO = :telefono,
+                DIRECCION = :direccion,
+                SECTOR = :sector,
+                ESTADO = :estado
+            WHERE CLIENTE_ID = :id
+        `, {
+            id,
+            razon_social: razon_social.trim(),
+            cif_nif: typeof cif_nif === "string" && cif_nif.trim() ? cif_nif.trim() : null,
+            email: typeof email === "string" && email.trim() ? email.trim() : null,
+            telefono: typeof telefono === "string" && telefono.trim() ? telefono.trim() : null,
+            direccion: typeof direccion === "string" && direccion.trim() ? direccion.trim() : null,
+            sector: typeof sector === "string" && sector.trim() ? sector.trim() : null,
+            estado: estado.trim()
+        }, {
+            autoCommit: true
+        });
+
+        if (result.rowsAffected === 0) {
+            return res.status(404).json({
+                error: "Cliente no encontrado."
+            });
+        }
+
+        res.json({
+            status: "ok",
+            message: "Cliente actualizado correctamente."
+        });
+    } catch (error) {
+        console.error("[Oracle clientes PUT]", error);
+
+        if (error.errorNum === 1) {
+            return res.status(409).json({
+                error: "Ya existe otro cliente con ese CIF/NIF."
+            });
+        }
+
+        res.status(500).json({
+            error: "No se pudo actualizar el cliente."
+        });
+    } finally {
+        if (connection) await connection.close();
+    }
+});
+
+// DELETE: eliminar cliente
+app.delete("/api/clientes/:id", async (req, res) => {
+    let connection;
+
+    try {
+        const id = Number(req.params.id);
+
+        if (!Number.isSafeInteger(id) || id <= 0) {
+            return res.status(400).json({
+                error: "El identificador del cliente no es válido."
+            });
+        }
+
+        connection = await getConnection();
+
+        const result = await connection.execute(`
+            DELETE FROM CLIENTE
+            WHERE CLIENTE_ID = :id
+        `, { id }, {
+            autoCommit: true
+        });
+
+        if (result.rowsAffected === 0) {
+            return res.status(404).json({
+                error: "Cliente no encontrado."
+            });
+        }
+
+        res.json({
+            status: "ok",
+            message: "Cliente eliminado correctamente."
+        });
+    } catch (error) {
+        console.error("[Oracle clientes DELETE]", error);
+
+        if (error.errorNum === 2292) {
+            return res.status(409).json({
+                error: "No se puede eliminar el cliente porque tiene facturas asociadas."
+            });
+        }
+
+        res.status(500).json({
+            error: "No se pudo eliminar el cliente."
+        });
+    } finally {
+        if (connection) await connection.close();
+    }
+});
+
+// ==========================================
+// ORACLE - MOVIMIENTOS DE STOCK
+// ==========================================
+
+// GET: consultar historial de movimientos
+
+app.get("/api/movimientos", async (req, res) => {
+    let connection;
+
+    try {
+        connection = await getConnection();
+
+        const result = await connection.execute(`
+            SELECT
+                M.MOVIMIENTO_ID,
+                M.PRODUCTO_ID,
+                P.NOMBRE,
+                M.USUARIO_ID,
+                U.NOMBRE,
+                M.TIPO_MOVIMIENTO,
+                M.CANTIDAD,
+                M.FECHA,
+                M.MOTIVO,
+                M.ORIGEN,
+                M.SENTIDO_AJUSTE
+            FROM MOVIMIENTO_STOCK M
+            INNER JOIN PRODUCTO P
+                ON P.PRODUCTO_ID = M.PRODUCTO_ID
+            INNER JOIN USUARIO U
+                ON U.USUARIO_ID = M.USUARIO_ID
+            ORDER BY M.FECHA DESC, M.MOVIMIENTO_ID DESC
+        `);
+
+        res.set("Cache-Control", "no-store");
+
+        const movimientos = result.rows.map(row => ({
+            movimiento_id: row[0],
+            producto_id: row[1],
+            producto: row[2],
+            usuario_id: row[3],
+            usuario: row[4],
+            tipo_movimiento: row[5],
+            cantidad: row[6],
+            fecha: row[7],
+            motivo: row[8],
+            origen: row[9],
+            sentido_ajuste: row[10]
+        }));
+
+        res.json({
+            status: "ok",
+            total: movimientos.length,
+            movimientos
+        });
+
+    } catch (error) {
+        console.error("[Oracle movimientos GET]", error);
+
+        res.status(500).json({
+            status: "error",
+            message: "No se pudieron consultar los movimientos."
+        });
+
+    } finally {
+        if (connection) await connection.close();
+    }
+});
+
+
+// POST: registrar movimiento y actualizar stock
+
+app.post("/api/movimientos", async (req, res) => {
+    let connection;
+
+    try {
+        const {
+            producto_id,
+            usuario_id,
+            tipo_movimiento,
+            cantidad,
+            motivo,
+            sentido_ajuste
+        } = req.body;
+
+        const productoId = Number(producto_id);
+        const usuarioId = Number(usuario_id);
+        const cantidadMovimiento = Number(cantidad);
+
+        const tiposPermitidos = ["ENTRADA", "SALIDA", "AJUSTE"];
+
+        if (!Number.isSafeInteger(productoId) || productoId <= 0) {
+            return res.status(400).json({
+                error: "El producto indicado no es válido."
+            });
+        }
+
+        if (!Number.isSafeInteger(usuarioId) || usuarioId <= 0) {
+            return res.status(400).json({
+                error: "El usuario indicado no es válido."
+            });
+        }
+
+        if (!tiposPermitidos.includes(tipo_movimiento)) {
+            return res.status(400).json({
+                error: "El tipo debe ser ENTRADA, SALIDA o AJUSTE."
+            });
+        }
+
+        if (
+    !Number.isSafeInteger(cantidadMovimiento) ||
+    cantidadMovimiento <= 0
+) {
+            return res.status(400).json({
+                error: "La cantidad debe ser mayor que cero."
+            });
+        }
+
+        let sentido = null;
+
+        if (tipo_movimiento === "AJUSTE") {
+            if (!["SUMA", "RESTA"].includes(sentido_ajuste)) {
+                return res.status(400).json({
+                    error: "Un ajuste necesita sentido SUMA o RESTA."
+                });
+            }
+
+            sentido = sentido_ajuste;
+        }
+
+        if (
+            motivo !== undefined &&
+            motivo !== null &&
+            typeof motivo !== "string"
+        ) {
+            return res.status(400).json({
+                error: "El motivo debe ser texto."
+            });
+        }
+
+        connection = await getConnection();
+
+        // Comprobar que el usuario existe y está activo.
+
+        const usuario = await connection.execute(`
+            SELECT USUARIO_ID
+            FROM USUARIO
+            WHERE USUARIO_ID = :usuario_id
+              AND ESTADO = 'ACTIVO'
+        `, {
+            usuario_id: usuarioId
+        });
+
+        if (usuario.rows.length === 0) {
+            return res.status(404).json({
+                error: "El usuario no existe o no está activo."
+            });
+        }
+
+        // Bloquear el producto durante la operación.
+
+        const producto = await connection.execute(`
+            SELECT STOCK_ACTUAL
+            FROM PRODUCTO
+            WHERE PRODUCTO_ID = :producto_id
+            FOR UPDATE
+        `, {
+            producto_id: productoId
+        });
+
+        if (producto.rows.length === 0) {
+            await connection.rollback();
+
+            return res.status(404).json({
+                error: "El producto no existe."
+            });
+        }
+
+        const stockAnterior = Number(producto.rows[0][0]);
+
+        let nuevoStock = stockAnterior;
+
+        if (tipo_movimiento === "ENTRADA") {
+            nuevoStock += cantidadMovimiento;
+        }
+
+        if (tipo_movimiento === "SALIDA") {
+            nuevoStock -= cantidadMovimiento;
+        }
+
+        if (tipo_movimiento === "AJUSTE") {
+            nuevoStock = sentido === "SUMA"
+                ? stockAnterior + cantidadMovimiento
+                : stockAnterior - cantidadMovimiento;
+        }
+
+        if (nuevoStock < 0) {
+            await connection.rollback();
+
+            return res.status(400).json({
+                error: "No hay stock suficiente para realizar esta operación.",
+                stock_actual: stockAnterior
+            });
+        }
+
+        // Registrar el movimiento.
+        // MOVIMIENTO_ID se genera automáticamente en Oracle.
+
+        await connection.execute(`
+            INSERT INTO MOVIMIENTO_STOCK (
+                PRODUCTO_ID,
+                USUARIO_ID,
+                TIPO_MOVIMIENTO,
+                CANTIDAD,
+                FECHA,
+                MOTIVO,
+                ORIGEN,
+                SENTIDO_AJUSTE
+            ) VALUES (
+                :producto_id,
+                :usuario_id,
+                :tipo_movimiento,
+                :cantidad,
+                SYSTIMESTAMP,
+                :motivo,
+                'API',
+                :sentido_ajuste
+            )
+        `, {
+            producto_id: productoId,
+            usuario_id: usuarioId,
+            tipo_movimiento,
+            cantidad: cantidadMovimiento,
+            motivo: motivo?.trim() || null,
+            sentido_ajuste: sentido
+        });
+
+        // Actualizar el stock del producto.
+
+        await connection.execute(`
+            UPDATE PRODUCTO
+            SET STOCK_ACTUAL = :nuevo_stock
+            WHERE PRODUCTO_ID = :producto_id
+        `, {
+            nuevo_stock: nuevoStock,
+            producto_id: productoId
+        });
+
+        // Confirmar ambas operaciones.
+
+        await connection.commit();
+
+        res.status(201).json({
+            status: "ok",
+            message: "Movimiento registrado correctamente.",
+            movimiento: {
+                producto_id: productoId,
+                usuario_id: usuarioId,
+                tipo_movimiento,
+                cantidad: cantidadMovimiento,
+                stock_anterior: stockAnterior,
+                stock_nuevo: nuevoStock,
+                sentido_ajuste: sentido
+            }
+        });
+
+    } catch (error) {
+        if (connection) {
+            await connection.rollback();
+        }
+
+        console.error("[Oracle movimientos POST]", error);
+
+        res.status(500).json({
+            status: "error",
+            message: "No se pudo registrar el movimiento."
         });
 
     } finally {
@@ -168,6 +716,7 @@ app.get("/api/health", (req, res) => {
         timestamp: new Date().toISOString()
     });
 });
+
 
 // ==========================================
 // ARCHIVOS ESTÁTICOS
@@ -351,7 +900,6 @@ app.get("/api/media", async (req, res, next) => {
 
         res.set("Cache-Control", "no-store");
         res.json({ items });
-
     } catch (error) {
         next(error);
     }
@@ -390,7 +938,6 @@ app.post(
                     size: req.file.size
                 }
             });
-
         } catch (error) {
             next(error);
         }
@@ -450,7 +997,6 @@ app.get("/media/:filename", async (req, res, next) => {
         if (mime) res.type(mime);
 
         await pipeline(fs.createReadStream(filePath), res);
-
     } catch (error) {
         if (error.code === "ENOENT") {
             return res.status(404).json({

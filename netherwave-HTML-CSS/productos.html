@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="es">
 
@@ -13,31 +14,76 @@
 
     <!-- BARRA LATERAL NAVEGACIÓN -->
     <aside class="sidebar">
-      <div class="sidebar__brand"><img class="sidebar__logo" src="../assets/svg/netherwave-logo.svg" alt="Netherwave — ERP Business Management"></div>
+      <div class="sidebar__brand">
+        <img class="sidebar__logo" src="../assets/svg/netherwave-logo.svg"
+          alt="Netherwave — ERP Business Management">
+      </div>
+
       <nav>
         <ul class="sidebar__nav">
-          <li><a class="sidebar__link" href="index.html"><img class="sidebar__icon" src="../assets/svg/inicio.svg" alt="" aria-hidden="true"><span>Inicio</span></a></li>
-          <li><a class="sidebar__link" href="clientes.html"><img class="sidebar__icon" src="../assets/svg/clientes.svg" alt="" aria-hidden="true"><span>Clientes</span></a></li>
-          <li><a class="sidebar__link is-active" href="productos.html"><img class="sidebar__icon" src="../assets/svg/productos.svg" alt="" aria-hidden="true"><span>Productos</span></a></li>
-          <li><a class="sidebar__link" href="facturas.html"><img class="sidebar__icon" src="../assets/svg/facturas.svg" alt="" aria-hidden="true"><span>Facturas</span></a></li>
-          <li><a class="sidebar__link" href="configuracion.html"><img class="sidebar__icon" src="../assets/svg/configuracion.svg" alt="" aria-hidden="true"><span>Configuración</span></a></li>
+          <li>
+            <a class="sidebar__link" href="index.html">
+              <img class="sidebar__icon" src="../assets/svg/inicio.svg" alt="" aria-hidden="true">
+              <span>Inicio</span>
+            </a>
+          </li>
+          <li>
+            <a class="sidebar__link" href="clientes.html">
+              <img class="sidebar__icon" src="../assets/svg/clientes.svg" alt="" aria-hidden="true">
+              <span>Clientes</span>
+            </a>
+          </li>
+          <li>
+            <a class="sidebar__link is-active" href="productos.html">
+              <img class="sidebar__icon" src="../assets/svg/productos.svg" alt="" aria-hidden="true">
+              <span>Productos</span>
+            </a>
+          </li>
+          <li>
+            <a class="sidebar__link" href="facturas.html">
+              <img class="sidebar__icon" src="../assets/svg/facturas.svg" alt="" aria-hidden="true">
+              <span>Facturas</span>
+            </a>
+          </li>
+          <li>
+            <a class="sidebar__link" href="configuracion.html">
+              <img class="sidebar__icon" src="../assets/svg/configuracion.svg" alt="" aria-hidden="true">
+              <span>Configuración</span>
+            </a>
+          </li>
         </ul>
       </nav>
+
       <div class="sidebar__foot">
-        <p class="user__name"><span data-nombre-usuario>José Luis</span> - <span class="user__role">Administrador</span></p>
-        <a class="sidebar__logout" href="inicioSesion.html" id="cerrarSesion"><img class="sidebar__icon" src="../assets/svg/cerrar-sesion.svg" alt="" aria-hidden="true"><span>Cerrar sesión</span></a>
+        <p class="user__name">
+          <span data-nombre-usuario>José Luis</span> -
+          <span class="user__role">Administrador</span>
+        </p>
+
+        <a class="sidebar__logout" href="inicioSesion.html" id="cerrarSesion">
+          <img class="sidebar__icon" src="../assets/svg/cerrar-sesion.svg" alt="" aria-hidden="true">
+          <span>Cerrar sesión</span>
+        </a>
       </div>
     </aside>
 
     <main class="app__body content">
+
+      <!-- CABECERA -->
       <header class="page__head">
         <div>
           <p class="page__kicker">ALMACÉN CENTRAL / GESTIÓN DE EXISTENCIAS</p>
           <h1 class="page__title">Catálogo de Productos y Stock</h1>
         </div>
+
         <div class="page__actions">
-          <button type="button" class="btn btn--ghost" data-export="productos">Exportar CSV</button>
-          <button type="button" class="btn btn--primary" data-create="producto">+ Añadir Producto</button>
+          <button type="button" class="btn btn--ghost" data-export="productos">
+            Exportar CSV
+          </button>
+
+          <button type="button" class="btn btn--primary" data-create="producto">
+            + Añadir Producto
+          </button>
         </div>
       </header>
 
@@ -46,23 +92,35 @@
         <div class="panel__head">
           <h2 class="panel__title">Estado general del inventario</h2>
         </div>
+
         <ul class="stats">
           <li class="stat">
             <p class="stat__label">Total en Catálogo:</p>
-            <p class="stat__value">142 <span class="stat__unit">SKUs registrados</span></p>
+            <p class="stat__value">
+              142 <span class="stat__unit">SKUs registrados</span>
+            </p>
           </li>
+
           <li class="stat stat--warning">
             <p class="stat__label">Stock Crítico / Alerta:</p>
-            <p class="stat__value">12 <span class="stat__unit">productos</span></p>
+            <p class="stat__value">
+              12 <span class="stat__unit">productos</span>
+            </p>
             <p class="stat__foot">(Requiere reorden)</p>
           </li>
+
           <li class="stat">
             <p class="stat__label">Valor del Inventario:</p>
-            <p class="stat__value">86.450€ <span class="stat__unit">PVP estimado</span></p>
+            <p class="stat__value">
+              86.450€ <span class="stat__unit">PVP estimado</span>
+            </p>
           </li>
+
           <li class="stat">
             <p class="stat__label">Entradas Pendientes:</p>
-            <p class="stat__value">4 <span class="stat__unit">pedidos a proveedores</span></p>
+            <p class="stat__value">
+              4 <span class="stat__unit">pedidos a proveedores</span>
+            </p>
           </li>
         </ul>
       </section>
@@ -81,62 +139,24 @@
                 <th>ACCIONES</th>
               </tr>
             </thead>
-            <tbody>
+
+            <tbody id="productosTabla">
               <tr>
-                <td class="is-primary is-strong">NW-SRV-02</td>
-                <td>
-                  <div class="product">
-                    <div>
-                      <p class="product__name">Servidor Netherwave Rack 2U</p>
-                      <p class="product__specs">(Xeon Gold 6330 / 64GB DDR4)</p>
-                    </div>
-                  </div>
-                </td>
-                <td><span class="tag">Hardware</span></td>
-                <td class="is-strong">1.850,00€</td>
-                <td class="is-danger is-strong">3 uds</td>
-                <td><span class="muted">3 de 15 óptimo</span></td>
-              </tr>
-              <tr>
-                <td class="is-primary is-strong">NW-SW-ENT</td>
-                <td>
-                  <div class="product">
-                    <div>
-                      <p class="product__name">Licencia Netherwave Cloud Enterprise</p>
-                      <p class="product__specs">(Suscripción SaaS)</p>
-                    </div>
-                  </div>
-                </td>
-                <td><span class="tag">Licencias</span></td>
-                <td class="is-strong">499,00€</td>
-                <td class="is-strong">Digital</td>
-                <td><span class="muted">Provisión continua</span></td>
-              </tr>
-              <tr>
-                <td class="is-primary is-strong">NW-SW-08P</td>
-                <td>
-                  <div class="product">
-                    <div>
-                      <p class="product__name">Switch Administrable 24 Puertos PoE+</p>
-                      <p class="product__specs">(Capa 3 / 370W)</p>
-                    </div>
-                  </div>
-                </td>
-                <td><span class="tag">Hardware</span></td>
-                <td class="is-strong">320,00€</td>
-                <td class="is-strong">18 uds</td>
-                <td><span class="muted">18 de 25 óptimo</span></td>
+                <td colspan="6">Cargando productos desde Oracle...</td>
               </tr>
             </tbody>
+
           </table>
         </div>
       </section>
-    </main>
 
+    </main>
   </div>
 
+  <!-- SCRIPTS -->
   <script src="app.js"></script>
+  <script src="productos-oracle.js"></script>
   <script src="roles.js"></script>
-</body>
 
+</body>
 </html>
