@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Gestión de Facturas - Netherwave ERP</title>
+  <link rel="stylesheet" href="css/main.css">
+</head>
+
+<body>
+  <div class="app">
+
+    <!-- BARRA LATERAL NAVEGACIÓN -->
+    <aside class="sidebar">
+      <div class="sidebar__brand"><img class="sidebar__logo" src="../assets/svg/netherwave-logo.svg" alt="Netherwave — ERP Business Management"></div>
+      <nav>
+        <ul class="sidebar__nav">
+          <li><a class="sidebar__link" href="index.html"><img class="sidebar__icon" src="../assets/svg/inicio.svg" alt="" aria-hidden="true"><span>Inicio</span></a></li>
+          <li><a class="sidebar__link" href="clientes.html"><img class="sidebar__icon" src="../assets/svg/clientes.svg" alt="" aria-hidden="true"><span>Clientes</span></a></li>
+          <li><a class="sidebar__link" href="productos.html"><img class="sidebar__icon" src="../assets/svg/productos.svg" alt="" aria-hidden="true"><span>Productos</span></a></li>
+          <li><a class="sidebar__link is-active" href="facturas.html"><img class="sidebar__icon" src="../assets/svg/facturas.svg" alt="" aria-hidden="true"><span>Facturas</span></a></li>
+          <li><a class="sidebar__link" href="configuracion.html"><img class="sidebar__icon" src="../assets/svg/configuracion.svg" alt="" aria-hidden="true"><span>Configuración</span></a></li>
+        </ul>
+      </nav>
+      <div class="sidebar__foot">
+        <p class="user__name"><span data-nombre-usuario>José Luis</span> - <span class="user__role">Administrador</span></p>
+        <a class="sidebar__logout" href="inicioSesion.html" id="cerrarSesion"><img class="sidebar__icon" src="../assets/svg/cerrar-sesion.svg" alt="" aria-hidden="true"><span>Cerrar sesión</span></a>
+      </div>
+    </aside>
+
+    <main class="app__body content">
+      <header class="page__head">
+        <div>
+          <p class="page__kicker">/ ERP Netherwave</p>
+          <h1 class="page__title">Gestión de Facturas</h1>
+          <p class="page__subtitle">Control operativo, conciliación fiscal y flujo de cobros en tiempo real.</p>
+        </div>
+
+        <div class="page__actions">
+          <!-- Selector desplegable activado por app.js -->
+          <button type="button" class="btn btn--ghost" id="btnDropdownFechas">Mes actual (Octubre 2026)</button>
+
+          <div class="card panel__inner" id="menuDropdownFechas" hidden>
+            <ul>
+              <li><button type="button" class="tabs__item">Mes actual (Octubre 2026)</button></li>
+              <li><button type="button" class="tabs__item">Último trimestre (Q3/Q4)</button></li>
+              <li><button type="button" class="tabs__item">Año fiscal 2026</button></li>
+              <li><button type="button" class="tabs__item">Rango personalizado...</button></li>
+            </ul>
+          </div>
+
+          <button type="button" class="btn btn--ghost" data-export="facturas">Exportar CSV</button>
+          <button type="button" class="btn btn--primary" data-create="factura">+ Crear Factura</button>
+        </div>
+      </header>
+
+      <!-- LISTADO COMPLETO DE FACTURAS -->
+      <section class="panel panel--flush">
+        <div class="table-wrap">
+          <table class="table">
+            <thead>
+              <tr>
+                <th><label class="check"><input type="checkbox"></label></th>
+                <th>Nº FACTURA</th>
+                <th>CLIENTE</th>
+                <th>FECHA EMISIÓN</th>
+                <th>FECHA VENC.</th>
+                <th>BASE IMP.</th>
+                <th>IVA (21%)</th>
+                <th>TOTAL</th>
+                <th>ESTADO</th>
+                <th>ACCIONES</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><label class="check"><input type="checkbox"></label></td>
+                <td class="is-primary is-strong">#F-2024-00124</td>
+                <td class="is-strong">TechNova Soluciones S.L.</td>
+                <td>14/10/2026</td>
+                <td>14/11/2026</td>
+                <td>1.250,00€</td>
+                <td>262,50€</td>
+                <td class="is-strong">1.512,50€</td>
+                <td><span class="badge badge--success">Cobrada</span></td>
+              </tr>
+              <tr>
+                <td><label class="check"><input type="checkbox"></label></td>
+                <td class="is-primary is-strong">#F-2024-00125</td>
+                <td class="is-strong">Inversiones Alborán S.A.</td>
+                <td>18/10/2026</td>
+                <td>18/11/2026</td>
+                <td>2.100,00€</td>
+                <td>441,00€</td>
+                <td class="is-strong">2.541,00€</td>
+                <td><span class="badge badge--warning">Pendiente</span></td>
+              </tr>
+              <tr class="is-danger-row">
+                <td><label class="check"><input type="checkbox"></label></td>
+                <td class="is-primary is-strong">#F-2024-00126</td>
+                <td class="is-strong">Distribuciones Vértice</td>
+                <td>20/09/2026</td>
+                <td class="is-danger">20/10/2026</td>
+                <td>650,00€</td>
+                <td>136,50€</td>
+                <td class="is-strong">786,50€</td>
+                <td><span class="badge badge--danger">Vencida</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+
+  </div>
+
+  <script src="app.js"></script>
+  <script src="roles.js"></script>
+</body>
+
+</html>

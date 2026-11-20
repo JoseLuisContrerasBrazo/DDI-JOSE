@@ -1,0 +1,156 @@
+@use '../abstracts/variables' as *;
+@use '../abstracts/mixins' as *;
+
+// Formularios a la izquierda, información a la derecha
+.config__cols {
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+  gap: $espaciado-lg;
+  align-items: start;
+}
+
+// Cajita del entorno de Producción EU-West
+.env {
+  display: flex;
+  align-items: center;
+  gap: $espaciado-xs;
+  padding: $espaciado-sm $espaciado-md;
+  background: $color-blanco;
+  border: 1px solid $color-borde;
+  border-radius: $radio-medio;
+
+  .material-symbols-outlined {
+    color: $color-primario;
+  }
+}
+
+.env__label {
+  font-size: $tamano-micro;
+  font-weight: $grosor-medio;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  color: $color-texto-suave;
+}
+
+.env__value {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: $tamano-pequeno;
+  font-weight: $grosor-fuerte;
+}
+
+//Lista de opciones con interruptor
+.options {
+  display: flex;
+  flex-direction: column;
+  gap: $espaciado-sm;
+  padding: $espaciado-md;
+  background: $color-gris-claro;
+  border-radius: $radio-medio;
+}
+
+.option {
+  display: flex;
+  align-items: center;
+  gap: $espaciado-sm;
+  padding: $espaciado-sm;
+  background: $color-blanco;
+  border-radius: $radio-pequeno;
+}
+
+.option__icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  background: $color-primario-claro;
+  border-radius: $radio-pequeno;
+  color: $color-primario;
+  flex-shrink: 0;
+}
+
+.option__body {
+  flex: 1;
+}
+
+.option__title {
+  font-size: $tamano-pequeno;
+  font-weight: $grosor-fuerte;
+}
+
+.option__text {
+  font-size: $tamano-menor;
+  color: $color-texto-suave;
+}
+
+//Foto de la sede
+.hero {
+  position: relative;
+}
+
+.hero__img {
+  width: 100%;
+  height: 180px;
+  object-fit: cover;
+}
+
+.hero__caption {
+  position: absolute;
+  left: $espaciado-sm;
+  bottom: $espaciado-sm;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px 10px;
+  background: rgba(15, 23, 42, 0.7);
+  border-radius: 999px;
+  font-size: $tamano-mini;
+  color: $color-blanco;
+}
+
+//Estado del sistema
+.status {
+  margin-bottom: $espaciado-md;
+}
+
+.status__row {
+  display: flex;
+  justify-content: space-between;
+  gap: $espaciado-sm;
+  font-size: $tamano-menor;
+}
+
+.mini-stats {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: $espaciado-sm;
+}
+
+.mini-stat {
+  padding: $espaciado-sm;
+  background: $color-gris-claro;
+  border-radius: $radio-pequeno;
+}
+
+.mini-stat__label {
+  font-size: $tamano-mini;
+  color: $color-texto-suave;
+}
+
+.mini-stat__value {
+  font-size: $tamano-pequeno;
+  font-weight: $grosor-fuerte;
+}
+
+@include tablet {
+  .config__cols {
+    grid-template-columns: 1fr;
+  }
+
+  .form--grid,
+  .form--3 {
+    grid-template-columns: 1fr;
+  }
+}

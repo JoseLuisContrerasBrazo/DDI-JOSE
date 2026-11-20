@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Gestión de Clientes - Netherwave ERP</title>
+  <link rel="stylesheet" href="css/main.css">
+</head>
+
+<body>
+  <div class="app">
+
+    <!-- BARRA LATERAL NAVEGACIÓN -->
+    <aside class="sidebar">
+      <div class="sidebar__brand"><img class="sidebar__logo" src="../assets/svg/netherwave-logo.svg" alt="Netherwave — ERP Business Management"></div>
+      <nav>
+        <ul class="sidebar__nav">
+          <li><a class="sidebar__link" href="index.html"><img class="sidebar__icon" src="../assets/svg/inicio.svg" alt="" aria-hidden="true"><span>Inicio</span></a></li>
+          <li><a class="sidebar__link is-active" href="clientes.html"><img class="sidebar__icon" src="../assets/svg/clientes.svg" alt="" aria-hidden="true"><span>Clientes</span></a></li>
+          <li><a class="sidebar__link" href="productos.html"><img class="sidebar__icon" src="../assets/svg/productos.svg" alt="" aria-hidden="true"><span>Productos</span></a></li>
+          <li><a class="sidebar__link" href="facturas.html"><img class="sidebar__icon" src="../assets/svg/facturas.svg" alt="" aria-hidden="true"><span>Facturas</span></a></li>
+          <li><a class="sidebar__link" href="configuracion.html"><img class="sidebar__icon" src="../assets/svg/configuracion.svg" alt="" aria-hidden="true"><span>Configuración</span></a></li>
+        </ul>
+      </nav>
+      <div class="sidebar__foot">
+        <p class="user__name"><span data-nombre-usuario>José Luis</span> - <span class="user__role">Administrador</span></p>
+        <a class="sidebar__logout" href="inicioSesion.html" id="cerrarSesion"><img class="sidebar__icon" src="../assets/svg/cerrar-sesion.svg" alt="" aria-hidden="true"><span>Cerrar sesión</span></a>
+      </div>
+    </aside>
+
+    <main class="app__body content">
+      <header class="page__head">
+        <div>
+          <p class="page__kicker">/ ERP Netherwave</p>
+          <h1 class="page__title">Gestión de Clientes</h1>
+          <p class="page__subtitle">48 clientes activos | Directorio B2B sincronizado</p>
+        </div>
+        <div class="page__actions">
+          <button type="button" class="btn btn--ghost" data-export="clientes">Exportar CSV</button>
+          <button type="button" class="btn btn--primary" id="btnAbrirModalCliente">+ Nuevo Cliente</button>
+        </div>
+      </header>
+
+      <!-- DIRECTORIO COMPLETO DE CLIENTES -->
+      <section class="panel panel--flush">
+        <div class="table-wrap">
+          <table class="table">
+            <thead>
+              <tr>
+                <th>CLIENTE / EMPRESA</th>
+                <th>CIF / NIF</th>
+                <th>CONTACTO DIRECTO</th>
+                <th>TELÉFONO</th>
+                <th>FACTURACIÓN</th>
+                <th>ESTADO</th>
+                <th>ACCIONES</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>
+                  <div class="client">
+                    <div>
+                      <p class="client__name">TechNova Soluciones S.L.</p>
+                      <p class="client__sector">(Tecnología e Infraestructura)</p>
+                    </div>
+                  </div>
+                </td>
+                <td>B87654321</td>
+                <td>
+                  <p class="is-strong">Carlos Méndez</p>
+                  <p class="muted">(carlos@technova.es)</p>
+                </td>
+                <td>+34 912 458 901</td>
+                <td class="is-strong">14.850€</td>
+                <td><span class="badge badge--success">Activo</span></td>
+                <td>
+                  <div class="table__actions">
+                    <button type="button" class="btn btn--ghost">Ver</button>
+                    <button type="button" class="btn btn--ghost">Editar</button>
+                  </div>
+                </td>
+              </tr>
+              <tr>
+                <td>
+                  <div class="client">
+                    <div>
+                      <p class="client__name">Inversiones Alborán S.A.</p>
+                      <p class="client__sector">(Finanzas &amp; Real Estate)</p>
+                    </div>
+                  </div>
+                </td>
+                <td>A28491029</td>
+                <td>
+                  <p class="is-strong">Elena Romero</p>
+                  <p class="muted">(elena@alboran.es)</p>
+                </td>
+                <td>+34 954 112 870</td>
+                <td class="is-strong">8.320€</td>
+                <td><span class="badge badge--success">Activo</span></td>
+                <td>
+                  <div class="table__actions">
+                    <button type="button" class="btn btn--ghost">Ver</button>
+                    <button type="button" class="btn btn--ghost">Editar</button>
+                  </div>
+                </td>
+              </tr>
+              <tr>
+                <td>
+                  <div class="client">
+                    <div>
+                      <p class="client__name">Logística Cantábrica</p>
+                      <p class="client__sector">(Transporte y Almacenaje)</p>
+                    </div>
+                  </div>
+                </td>
+                <td>B39102948</td>
+                <td>
+                  <p class="is-strong">Roberto Gómez</p>
+                  <p class="muted">(roberto@cantabrica.com)</p>
+                </td>
+                <td>+34 942 809 334</td>
+                <td class="is-strong">22.100€</td>
+                <td><span class="badge badge--success">Activo</span></td>
+                <td>
+                  <div class="table__actions">
+                    <button type="button" class="btn btn--ghost">Ver</button>
+                    <button type="button" class="btn btn--ghost">Editar</button>
+                  </div>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- VENTANA DE FORMULARIO MODAL (OCULTA POR DEFECTO CON EL ATRIBUTO hidden) -->
+      <div id="modalNuevoCliente" hidden>
+        <section class="panel">
+          <div class="panel__head">
+            <div>
+              <h2 class="panel__title">Alta de Nuevo Cliente</h2>
+              <p class="panel__subtitle">Introduce los datos fiscales y de facturación corporativa.</p>
+            </div>
+            <button type="button" class="btn btn--ghost" id="btnCerrarModalCliente">Cerrar</button>
+          </div>
+
+          <form class="form--grid">
+            <div class="field field--full">
+              <label class="field__label" for="razonSocial">Razón Social / Nombre Comercial</label>
+              <div class="field__control">
+                <input class="field__input" type="text" id="razonSocial" name="razonSocial" placeholder="Ej. Soluciones Digitales S.L.">
+              </div>
+            </div>
+            <div class="field">
+              <label class="field__label" for="cif">CIF / NIF</label>
+              <div class="field__control">
+                <input class="field__input" type="text" id="cif" name="cif" placeholder="B12345678">
+              </div>
+            </div>
+            <div class="field">
+              <label class="field__label" for="telefono">Teléfono principal</label>
+              <div class="field__control">
+                <input class="field__input" type="text" id="telefono" name="telefono" placeholder="+34 910 000 000">
+              </div>
+            </div>
+            <div class="field">
+              <label class="field__label" for="contacto">Persona de Contacto</label>
+              <div class="field__control">
+                <input class="field__input" type="text" id="contacto" name="contacto" placeholder="Nombre y apellidos">
+              </div>
+            </div>
+            <div class="field">
+              <label class="field__label" for="emailContacto">Correo Electrónico</label>
+              <div class="field__control">
+                <input class="field__input" type="email" id="emailContacto" name="emailContacto" placeholder="contacto@empresa.es">
+              </div>
+            </div>
+            <div class="field--full page__actions">
+              <button type="button" class="btn btn--ghost" id="btnCancelarModalCliente">Cancelar</button>
+              <button type="submit" class="btn btn--primary">Guardar Cliente</button>
+            </div>
+          </form>
+        </section>
+      </div>
+    </main>
+
+  </div>
+
+  <script src="app.js"></script>
+  <script src="roles.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,55 @@
+@use '../abstracts/variables' as *;
+
+body {
+  font-family: $fuente-base;
+  font-size: $tamano-base;
+  line-height: 1.5;
+  color: $color-texto;
+  background: $color-fondo;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1,
+h2 {
+  line-height: 1.2;
+}
+
+// Texto pequeño en mayúsculas
+.eyebrow {
+  font-size: $tamano-micro;
+  font-weight: $grosor-ligero;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  color: $color-texto-suave;
+}
+
+// Texto gris secundario
+.muted {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: $tamano-menor;
+  color: $color-texto-suave;
+}
+
+// Enlaces azules
+.link {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  color: $color-primario;
+  font-weight: $grosor-medio;
+}
+
+// Clases sueltas para marcar textos
+.is-strong  { font-weight: $grosor-fuerte; }
+.is-primary { color: $color-primario; }
+.is-danger  { color: $color-error; }
+.is-warning { color: $color-advertencia; }
+
+// Tamaño de los iconos de Google
+.material-symbols-outlined {
+  font-size: $tamano-medio;
+  line-height: 1;
+  flex-shrink: 0;
+}

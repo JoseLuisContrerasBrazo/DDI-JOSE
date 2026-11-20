@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true"
+     style="position:absolute; width:0; height:0; overflow:hidden">
+  <!-- Sprite vectorial de Netherwave.
+       Los dibujos son los mismos iconos de assets/svg/ que ya usa la maqueta:
+       aqui solo los empaqueto en un archivo para que el navegador haga una
+       sola peticion en vez de seis. Autoria original: Jose Luis Contreras.
+       Uso:  <svg class="nw-icono"><use href="icons-sprite.svg#ico-facturas"></use></svg>
+       Ojo: la raiz NO lleva display:none. Si lo lleva y el sprite se pega
+       dentro del HTML, Chrome deja de resolver los degradados y los iconos
+       salen invisibles. Se esconde con position absolute y tamano cero. -->
+  <symbol id="ico-inicio" viewBox="0 0 24 24" fill="none" stroke="url(#grad-inicio)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+    <defs><linearGradient id="grad-inicio" x1="3" x2="21" y1="4" y2="20" gradientUnits="userSpaceOnUse"><stop stop-color="#38bdf8"/><stop offset="1" stop-color="#2563eb"/></linearGradient></defs><path d="M3.5 10.8 12 3.7l8.5 7.1m-15-1.3v10.2h13V9.5M9.2 19.7v-6.1h5.6v6.1"/>
+  </symbol>
+  <symbol id="ico-clientes" viewBox="0 0 24 24" fill="none" stroke="url(#grad-clientes)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+    <defs><linearGradient id="grad-clientes" x1="3" x2="21" y1="4" y2="20" gradientUnits="userSpaceOnUse"><stop stop-color="#38bdf8"/><stop offset="1" stop-color="#2563eb"/></linearGradient></defs><circle cx="9" cy="8" r="3.1"/><path d="M3.5 19.5v-1.2a5.5 5.5 0 0 1 11 0v1.2zM15.2 5.3a3.1 3.1 0 0 1 0 5.9M17 14a5.3 5.3 0 0 1 3.5 5v.5h-3"/>
+  </symbol>
+  <symbol id="ico-productos" viewBox="0 0 24 24" fill="none" stroke="url(#grad-productos)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+    <defs><linearGradient id="grad-productos" x1="3" x2="21" y1="4" y2="20" gradientUnits="userSpaceOnUse"><stop stop-color="#38bdf8"/><stop offset="1" stop-color="#2563eb"/></linearGradient></defs><path d="m12 3.5 8 4.2v8.6l-8 4.2-8-4.2V7.7zM4.3 7.9l7.7 4.2 7.7-4.2M12 12.1v8.1M8 5.6l8 4.3"/>
+  </symbol>
+  <symbol id="ico-facturas" viewBox="0 0 24 24" fill="none" stroke="url(#grad-facturas)" stroke-width="1.8">
+    <defs><linearGradient id="grad-facturas" x1="3" x2="21" y1="4" y2="20" gradientUnits="userSpaceOnUse"><stop stop-color="#38bdf8"/><stop offset="1" stop-color="#2563eb"/></linearGradient></defs><path stroke-linejoin="round" d="M6 3.5h9l3 3v14l-3-1.7-3 1.7-3-1.7-3 1.7z"/><path stroke-linecap="round" d="M14.8 3.8v3.4h3.1M9 11h6m-6 3.5h6"/>
+  </symbol>
+  <symbol id="ico-configuracion" viewBox="0 0 24 24" fill="none" stroke="url(#grad-configuracion)" stroke-width="1.55" stroke-linejoin="round">
+    <defs><linearGradient id="grad-configuracion" x1="3" x2="21" y1="4" y2="20" gradientUnits="userSpaceOnUse"><stop stop-color="#38bdf8"/><stop offset="1" stop-color="#2563eb"/></linearGradient></defs><path d="M10 3.8h4l.6 2.1a6.7 6.7 0 0 1 1.5.9l2.1-.6 2 3.5-1.5 1.6v1.8l1.5 1.6-2 3.5-2.1-.6a6.7 6.7 0 0 1-1.5.9l-.6 2.1h-4l-.6-2.1a6.7 6.7 0 0 1-1.5-.9l-2.1.6-2-3.5 1.5-1.6v-1.8L3.8 9.7l2-3.5 2.1.6a6.7 6.7 0 0 1 1.5-.9z"/><circle cx="12" cy="12.2" r="2.7" stroke-width="1.8"/>
+  </symbol>
+  <symbol id="ico-cerrar-sesion" viewBox="0 0 24 24" fill="none" stroke="url(#grad-cerrar-sesion)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+    <defs><linearGradient id="grad-cerrar-sesion" x1="3" x2="21" y1="4" y2="20" gradientUnits="userSpaceOnUse"><stop stop-color="#38bdf8"/><stop offset="1" stop-color="#2563eb"/></linearGradient></defs><path d="M10 4H5.5A1.5 1.5 0 0 0 4 5.5v13A1.5 1.5 0 0 0 5.5 20H10m3-11.8 4 3.8-4 3.8M8.5 12H20"/>
+  </symbol>
+</svg>

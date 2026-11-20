@@ -1,0 +1,149 @@
+
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Iniciar sesión - Netherwave ERP</title>
+    <link rel="stylesheet" href="css/main.css">
+</head>
+
+<body>
+
+    <main class="login">
+
+        <!-- Fondo multimedia optimizado: red digital corporativa -->
+        <video
+            class="login__video"
+            id="loginBackgroundVideo"
+            muted
+            loop
+            playsinline
+            preload="metadata"
+            poster="../assets/media/login-netherwave-poster.webp"
+            aria-hidden="true"
+            tabindex="-1"
+        >
+            <source src="../assets/media/login-netherwave-ambient.webm" type="video/webm">
+            <source src="../assets/media/login-netherwave-ambient.mp4" type="video/mp4">
+        </video>
+        <div class="login__overlay" aria-hidden="true"></div>
+
+        <div class="login__card card">
+
+            <!-- IDENTIDAD DE NETHERWAVE -->
+            <header class="login__brand">
+                <img
+                    class="login__logo"
+                    src="../assets/svg/netherwave-logo.svg"
+                    alt="Netherwave — ERP Business Management"
+                    width="220"
+                    height="59"
+                >
+                <p class="eyebrow">ENTERPRISE MANAGEMENT PLATFORM</p>
+                <h1 class="login__title">Iniciar sesión</h1>
+                <p class="login__subtitle">
+                    Accede a tu panel de gestión
+                </p>
+            </header>
+
+            <!-- FORMULARIO DE ACCESO -->
+            <form id="formLogin" novalidate>
+
+                <div class="field">
+                    <label class="field__label" for="email">
+                        Correo electrónico
+                    </label>
+
+                    <div class="field__control">
+                        <input
+                            class="field__input"
+                            type="email"
+                            id="email"
+                            name="email"
+                            required
+                        >
+                    </div>
+                </div>
+
+                <div class="field">
+                    <div class="field__label">
+                        <label for="passwordInput">Contraseña</label>
+
+                    </div>
+
+                    <div class="field__control">
+                        <input
+                            class="field__input"
+                            type="password"
+                            id="passwordInput"
+                            name="password"
+                            required
+                        >
+
+                        <button
+                            type="button"
+                            class="field__toggle"
+                            id="togglePassword"
+                        >
+                            Mostrar/Ocultar
+                        </button>
+                    </div>
+                </div>
+
+                <p id="loginError" class="login__error" role="alert" aria-live="polite" hidden></p>
+
+                <div class="activity status">
+                    <button type="submit" class="btn btn--primary">
+                        Entrar
+                    </button>
+                </div>
+
+            </form>
+
+
+        </div>
+    </main>
+
+    <script src="app.js"></script>
+    <script src="roles.js"></script>
+    <script>
+        // Reproducir el fondo solo cuando las preferencias y la conexión lo permiten.
+        (() => {
+            const video = document.getElementById("loginBackgroundVideo");
+            if (!video) return;
+
+            const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+            const connection = navigator.connection ||
+                               navigator.mozConnection ||
+                               navigator.webkitConnection;
+
+            const lowData = Boolean(connection?.saveData);
+            const slowNetwork = Boolean(
+                connection && ["slow-2g", "2g"].includes(connection.effectiveType)
+            );
+            const smallScreen = window.matchMedia("(max-width: 640px)").matches;
+
+            const canPlay = () =>
+                !reducedMotion.matches && !lowData && !slowNetwork && !smallScreen;
+
+            const startVideo = () => {
+                if (!canPlay() || document.hidden) {
+                    video.pause();
+                    return;
+                }
+                video.play().catch(() => {
+                    // El póster permanece visible si el navegador no permite reproducirlo.
+                });
+            };
+
+            startVideo();
+            reducedMotion.addEventListener?.("change", startVideo);
+            document.addEventListener("visibilitychange", startVideo);
+            connection?.addEventListener?.("change", startVideo);
+        })();
+    </script>
+
+</body>
+</html>

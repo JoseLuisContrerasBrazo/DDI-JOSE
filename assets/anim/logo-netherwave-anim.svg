@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" font-family="Inter, Arial, sans-serif" viewBox="0 0 420 112" role="img" aria-label="Netherwave — ERP Business Management">
+  <title>Netherwave (logotipo animado)</title>
+
+  <!-- Este es el mismo dibujo que assets/svg/netherwave-logo.svg, que es el
+       logotipo original de Jose Luis. No he cambiado ni un trazo: lo unico
+       que anado es la hoja de estilos de abajo, que describe como aparece.
+
+       El archivo original se queda como esta y sigue siendo el que usa la
+       maqueta. Este solo se usa donde queramos la entrada animada: la
+       pantalla de carga o el inicio de sesion. -->
+
+  <style>
+    /* La onda se dibuja sola. La linea se pinta a rayas con stroke-dasharray
+       y la raya mide lo mismo que la linea, asi que al desplazarla con
+       stroke-dashoffset la linea desaparece; al devolverla, parece que se
+       esta trazando a mano. pathLength="100" me deja usar el numero 100
+       aunque la linea mida lo que mida de verdad. */
+    .nw-onda {
+      stroke-dasharray: 100;
+      stroke-dashoffset: 100;
+      animation: nw-trazo 900ms cubic-bezier(.4, 0, .2, 1) 150ms forwards;
+    }
+
+    /* El nombre entra despues, cuando la onda ya casi ha terminado. */
+    .nw-nombre, .nw-sub {
+      opacity: 0;
+      animation: nw-entrar 500ms cubic-bezier(.4, 0, .2, 1) forwards;
+    }
+    .nw-nombre { animation-delay: 800ms;  transform: translateX(-10px); }
+    .nw-sub    { animation-delay: 1050ms; transform: translateX(-10px); }
+
+    @keyframes nw-trazo  { to { stroke-dashoffset: 0; } }
+    @keyframes nw-entrar { to { opacity: 1; transform: translateX(0); } }
+
+    /* Si el usuario pide menos movimiento, se ve el logo entero y quieto.
+       Importante: queda en su estado FINAL, no en el inicial, que si no se
+       veria el logo a medio dibujar. */
+    @media (prefers-reduced-motion: reduce) {
+      .nw-onda, .nw-nombre, .nw-sub { animation: none; }
+      .nw-onda   { stroke-dashoffset: 0; }
+      .nw-nombre, .nw-sub { opacity: 1; transform: none; }
+    }
+  </style>
+
+  <defs>
+    <linearGradient id="a" x1="18" x2="101" y1="82" y2="22" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#38bdf8"/>
+      <stop offset="1" stop-color="#1d4ed8"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="420" height="112" rx="8"/>
+  <path class="nw-onda" pathLength="100" fill="none" stroke="url(#a)" stroke-linecap="round" stroke-linejoin="round" stroke-width="12" d="M18 82c13 0 21-23 31-47 5-12 13-13 19 0 11 24 19 47 33 47"/>
+  <text class="nw-nombre" x="126" y="58" fill="#eaf2ff" font-size="27" font-weight="800" letter-spacing="1.2">NETHERWAVE</text>
+  <text class="nw-sub" x="127" y="81" fill="#9aafcb" font-size="9.5" font-weight="600" letter-spacing="2.1">ERP · BUSINESS MANAGEMENT</text>
+</svg>

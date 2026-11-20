@@ -1,0 +1,53 @@
+@use '../abstracts/variables' as *;
+
+.topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: $espaciado-md;
+  padding: $espaciado-sm $espaciado-lg;
+  background: $color-blanco;
+  border-bottom: 1px solid $color-borde;
+  position: sticky;      // se queda arriba al hacer scroll
+  top: 0;
+  z-index: 10;
+}
+
+.breadcrumb {
+  display: flex;
+  align-items: center;
+  gap: $espaciado-xs;
+  font-size: $tamano-pequeno;
+  color: $color-texto-suave;
+}
+
+.topbar__tools {
+  display: flex;
+  align-items: center;
+  gap: $espaciado-md;
+}
+
+// Bloque de usuario ademas se usa también en el sidebar
+.user {
+  display: flex;
+  align-items: center;
+  gap: $espaciado-xs;
+}
+
+.user__avatar {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  object-fit: cover;
+  background: $color-gris-claro;
+}
+
+.user__name {
+  font-size: $tamano-pequeno;
+  font-weight: $grosor-fuerte;
+}
+
+.user__role {
+  font-size: $tamano-mini;
+  color: $color-texto-suave;
+}

@@ -1,0 +1,21 @@
+// Centrar cosas con flex sin repetir las tres líneas de siempre
+@mixin flex($justify: flex-start, $align: center, $gap: 0) {
+  display: flex;
+  justify-content: $justify;
+  align-items: $align;
+  gap: $gap;
+}
+
+// Para tablet
+@mixin tablet {
+  @media (max-width: 1100px) {
+    @content;
+  }
+}
+
+// Para Moviles
+@mixin movil {
+  @media (max-width: 768px) {
+    @content;
+  }
+}

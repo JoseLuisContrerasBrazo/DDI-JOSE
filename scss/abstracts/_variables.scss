@@ -1,0 +1,66 @@
+//Colores base
+$color-primario: #2563eb; // azul de los botones
+$color-primario-oscuro: #1d4ed8; // azul al pasar el ratón
+$color-primario-claro: #eff4ff; // fondos azules muy claros
+$color-primario-suave: #dbe6fb; // etiquetas y barras del gráfico
+$color-blanco: #ffffff;
+$color-gris-claro: #f1f2f4; // fondo de los inputs
+$color-fondo: #f8fafc; // fondo general de la aplicación
+
+//Colores de estado
+$color-exito: #22c55e;
+$color-exito-fondo: #dcfce7;
+
+$color-advertencia: #f5a623;
+$color-advertencia-fondo: #fef3c7;
+$color-advertencia-borde: #fde68a;
+
+$color-error: #ef4444;
+$color-error-fondo: #fee2e2;
+$color-error-borde: #fecaca;
+$color-error-fila: #fef2f2; // fondo de la fila de factura vencida
+
+//Colores de texto y bordes
+$color-texto: #1f2937;
+$color-texto-suave: #8a94a6;
+$color-texto-claro: $color-blanco;
+$color-borde: #e5e7eb;
+
+//Tipografía
+$fuente-base: 'Inter', sans-serif;
+
+$tamano-micro: 11px;
+$tamano-mini: 12px;
+$tamano-menor: 13px;
+$tamano-pequeno: 14px;
+$tamano-base: 16px;
+$tamano-medio: 20px;
+$tamano-titulo: 24px;
+$tamano-grande: 30px;
+$tamano-dato: 32px;
+
+$grosor-normal: 400;
+$grosor-ligero: 500;
+$grosor-medio: 600;
+$grosor-fuerte: 700;
+$grosor-extra: 800;
+
+// Espaciado
+$espaciado-xs: 8px;
+$espaciado-sm: 12px;
+$espaciado-md: 16px;
+$espaciado-lg: 24px;
+$espaciado-xl: 32px;
+
+//Bordes redondeados
+$radio-pequeno: 8px;
+$radio-medio: 12px;
+$radio-grande: 16px;
+
+//Medidas fijas
+$ancho-menu: 260px;
+$ancho-login: 460px;
+
+//Sombras
+$sombra-suave: 0 1px 3px rgba(15, 23, 42, 0.08);
+$sombra-media: 0 10px 30px rgba(15, 23, 42, 0.08);

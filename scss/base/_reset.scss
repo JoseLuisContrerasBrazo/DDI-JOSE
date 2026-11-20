@@ -1,0 +1,52 @@
+//Quita los efectos que trae el navegador por defecto:
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+// Quita los márgenes y paddings por defecto de los elementos más comunes:
+body,
+h1,
+h2,
+h3,
+p,
+figure,
+ul {
+  margin: 0;
+  padding: 0;
+}
+
+// Quita los estilos por defecto de las listas:
+ul {
+  list-style: none;
+}
+
+// Quita los estilos por defecto de las imágenes y hace que se adapten al contenedor:
+img {
+  display: block;
+  max-width: 100%;
+}
+
+// Quita los estilos por defecto de los enlaces y hace que hereden el color del texto:
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+// Quita los estilos por defecto de los botones, inputs y selects y hace que hereden el color del texto:
+button,
+input,
+select {
+  font: inherit;
+  color: inherit;
+}
+
+// Quita los estilos por defecto de los botones y hace que se vea como un botón normal:
+table {
+  border-collapse: collapse;
+}
+
+// Quita los estilos por defecto de los elementos ocultos y hace que no se vean:
+[hidden] {
+  display: none !important;
+}

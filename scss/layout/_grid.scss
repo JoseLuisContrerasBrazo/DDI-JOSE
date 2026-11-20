@@ -1,0 +1,96 @@
+@use '../abstracts/variables' as *;
+@use '../abstracts/mixins' as *;
+
+// La aplicación entera: dos columnas
+.app {
+  display: grid;
+  grid-template-columns: $ancho-menu 1fr;
+  min-height: 100vh;
+  background: $color-fondo;
+}
+
+// Columna derecha barra superior y el contenido
+.app__body {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;          // evita que las tablas anchas rompan el layout
+}
+
+.content {
+  padding: $espaciado-lg;
+}
+
+//Cabecera de cada página
+.page__head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: $espaciado-lg;
+  margin-bottom: $espaciado-lg;
+  flex-wrap: wrap;
+}
+
+.page__kicker {
+  display: flex;
+  align-items: center;
+  gap: $espaciado-xs;
+  margin-bottom: 4px;
+  font-size: $tamano-mini;
+  font-weight: $grosor-medio;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+  color: $color-texto-suave;
+}
+
+.page__title {
+  display: flex;
+  align-items: center;
+  gap: $espaciado-sm;
+  flex-wrap: wrap;
+  font-size: $tamano-dato;
+  font-weight: $grosor-extra;
+  letter-spacing: -0.5px;
+}
+
+.page__subtitle {
+  margin-top: 4px;
+  color: $color-texto-suave;
+}
+
+.page__actions {
+  @include flex($gap: $espaciado-sm);
+  flex-wrap: wrap;
+}
+
+//Fila de tarjetas de métricas
+.stats {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: $espaciado-md;
+  margin-bottom: $espaciado-lg;
+}
+
+//Responsive
+@include tablet {
+  .stats {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@include movil {
+  .app {
+    grid-template-columns: 1fr;
+  }
+
+  .content {
+    padding: $espaciado-md;
+  }
+
+  .stats {
+    grid-template-columns: 1fr;
+  }
+
+  .page__title {
+    font-size: $tamano-titulo;
+  }
+}

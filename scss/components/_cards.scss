@@ -1,0 +1,262 @@
+@use '../abstracts/variables' as *;
+
+// Tarjeta blanca básica del login
+.card {
+  background: $color-blanco;
+  border-radius: $radio-grande;
+  box-shadow: $sombra-media;
+}
+
+// ----- Tarjeta de ventas del mes, stock bajo...
+.stat {
+  padding: $espaciado-md;
+  background: $color-blanco;
+  border: 1px solid $color-borde;
+  border-radius: $radio-grande;
+}
+
+.stat__head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: $espaciado-sm;
+  margin-bottom: $espaciado-xs;
+}
+
+
+.stat__label {
+  font-size: $tamano-pequeno;
+  color: $color-texto-suave;
+}
+
+.stat__icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  background: $color-primario-claro;
+  border-radius: $radio-medio;
+  color: $color-primario;
+  flex-shrink: 0;
+}
+
+.stat__icon--warning {
+  background: $color-advertencia-fondo;
+  color: $color-advertencia;
+}
+
+.stat__icon--danger {
+  background: $color-error-fondo;
+  color: $color-error;
+}
+
+.stat__value {
+  display: flex;
+  align-items: center;
+  gap: $espaciado-xs;
+  flex-wrap: wrap;
+  font-size: $tamano-grande;
+  font-weight: $grosor-extra;
+  letter-spacing: -1px;
+}
+
+.stat__unit {
+  font-size: $tamano-menor;
+  font-weight: $grosor-ligero;
+  color: $color-texto-suave;
+}
+
+.stat__foot {
+  display: flex;
+  align-items: center;
+  gap: $espaciado-xs;
+  flex-wrap: wrap;
+  margin-top: $espaciado-xs;
+  font-size: $tamano-menor;
+  color: $color-texto-suave;
+}
+
+// Tarjetas de aviso (stock crítico / facturas vencidas)
+.stat--warning {
+  background: $color-advertencia-fondo;
+  border-color: $color-advertencia-borde;
+}
+
+.stat--danger {
+  background: $color-error-fila;
+  border-color: $color-error-borde;
+}
+
+//Panel grande gráfico, tablas, bloques de config
+.panel {
+  padding: $espaciado-lg;
+  margin-bottom: $espaciado-lg;
+  background: $color-blanco;
+  border: 1px solid $color-borde;
+  border-radius: $radio-grande;
+}
+
+// Panel sin relleno, para que la tabla llegue a los bordes
+.panel--flush {
+  padding: 0;
+  overflow: hidden;
+}
+
+// Panel azul clarito
+.panel--soft {
+  background: $color-primario-claro;
+  border-color: $color-primario-suave;
+}
+
+.panel__inner {
+  padding: $espaciado-md;
+}
+
+.panel__head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: $espaciado-md;
+  flex-wrap: wrap;
+  margin-bottom: $espaciado-md;
+}
+
+.panel__title-group {
+  display: flex;
+  gap: $espaciado-sm;
+}
+
+.panel__icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  background: $color-primario-claro;
+  border-radius: $radio-medio;
+  color: $color-primario;
+  flex-shrink: 0;
+}
+
+.panel__title {
+  display: flex;
+  align-items: center;
+  gap: $espaciado-xs;
+  font-size: $tamano-medio;
+  font-weight: $grosor-fuerte;
+}
+
+.panel__subtitle {
+  margin-top: 2px;
+  font-size: $tamano-pequeno;
+  color: $color-texto-suave;
+}
+
+.panel__label {
+  font-size: $tamano-micro;
+  font-weight: $grosor-medio;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  color: $color-texto-suave;
+}
+
+.panel__big {
+  font-size: 26px;
+  font-weight: $grosor-extra;
+}
+
+.panel__actions {
+  display: flex;
+  gap: $espaciado-xs;
+}
+
+//Etiquetas de estado Cobrada, Pendiente, Vencida...
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 10px;
+  background: $color-gris-claro;
+  border-radius: 999px;
+  font-size: $tamano-mini;
+  font-weight: $grosor-medio;
+  color: $color-texto-suave;
+
+  // El puntito de dentro coge el color del texto de la etiqueta
+  .dot {
+    background: currentColor;
+  }
+}
+
+.badge--success { background: $color-exito-fondo; color: $color-exito; }
+.badge--warning { background: $color-advertencia-fondo; color: $color-advertencia; }
+.badge--danger  { background: $color-error-fondo;  color: $color-error; }
+.badge--info    { background: $color-primario-suave; color: $color-primario; }
+
+// Etiqueta cuadrada pequeña
+.tag {
+  padding: 4px 8px;
+  background: $color-primario-suave;
+  border-radius: 6px;
+  font-size: 10px;
+  font-weight: $grosor-fuerte;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+  color: $color-primario;
+  white-space: nowrap;
+}
+
+// Puntito de color
+.dot {
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  background: $color-primario;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.dot--success { background: $color-exito; }
+.dot--warning { background: $color-advertencia; }
+.dot--danger  { background: $color-error; }
+
+// Iniciales del cliente TN, IA, LC...
+.avatar {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  background: $color-primario-claro;
+  border-radius: $radio-pequeno;
+  font-size: $tamano-mini;
+  font-weight: $grosor-fuerte;
+  color: $color-primario;
+  flex-shrink: 0;
+}
+
+.avatar--danger {
+  background: $color-error-fondo;
+  color: $color-error;
+}
+
+// Barra de progreso
+.progress {
+  height: 6px;
+  margin-top: $espaciado-xs;
+  background: $color-gris-claro;
+  border-radius: 999px;
+  overflow: hidden;
+}
+
+.progress__bar {
+  display: block;
+  width: var(--valor, 0%);   // el ancho se pasa desde el HTML
+  height: 100%;
+  background: $color-primario;
+  border-radius: 999px;
+}
+
+.progress--success .progress__bar { background: $color-exito; }
+.progress--warning .progress__bar { background: $color-advertencia; }

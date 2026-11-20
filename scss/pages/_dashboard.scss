@@ -1,0 +1,178 @@
+@use '../abstracts/variables' as *;
+@use '../abstracts/mixins' as *;
+
+// Gráfico a la izquierda, actividades a la derecha
+.dashboard__cols {
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+  gap: $espaciado-lg;
+  align-items: start;
+}
+
+//Resumen encima del gráfico
+.resume {
+  display: flex;
+  gap: $espaciado-xl;
+  flex-wrap: wrap;
+  margin-bottom: $espaciado-lg;
+}
+
+.resume__label {
+  font-size: $tamano-micro;
+  font-weight: $grosor-medio;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  color: $color-texto-suave;
+}
+
+.resume__value {
+  display: flex;
+  align-items: center;
+  gap: $espaciado-xs;
+  font-size: 28px;
+  font-weight: $grosor-extra;
+  letter-spacing: -1px;
+}
+
+// Gráfico de barras hecho con CSS
+.chart {
+  padding-top: $espaciado-md;
+}
+
+.chart__bars {
+  display: flex;
+  align-items: flex-end;
+  gap: $espaciado-md;
+  height: 240px;
+  margin-bottom: 30px;      // hueco para los nombres de los meses
+  border-bottom: 1px solid $color-borde;
+}
+
+.chart__bar {
+  position: relative;
+  flex: 1;
+  height: var(--alto, 50%); // la altura se pasa desde el HTML
+  background: $color-primario-suave;
+  border-radius: 6px 6px 0 0;
+
+  // El nombre del mes, debajo de la barra
+  span {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    padding-top: $espaciado-xs;
+    text-align: center;
+    font-size: $tamano-mini;
+    color: $color-texto-suave;
+  }
+
+  // La barra del mes actual va en azul fuerte
+  &.is-active {
+    background: $color-primario;
+
+    span {
+      color: $color-primario;
+      font-weight: $grosor-fuerte;
+    }
+  }
+}
+
+//Pie del panel la leyenda y enlace
+.panel__foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: $espaciado-md;
+  flex-wrap: wrap;
+  padding-top: $espaciado-md;
+}
+
+.legend {
+  display: flex;
+  gap: $espaciado-md;
+  flex-wrap: wrap;
+  font-size: $tamano-menor;
+  color: $color-texto-suave;
+}
+
+.legend__item {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.legend__color {
+  width: 12px;
+  height: 12px;
+  background: $color-primario-suave;
+  border-radius: 3px;
+}
+
+.legend__color--solid {
+  background: $color-primario;
+}
+
+//Últimas actividades
+.activity {
+  display: flex;
+  flex-direction: column;
+  gap: $espaciado-md;
+}
+
+.activity__item {
+  display: flex;
+  gap: $espaciado-sm;
+}
+
+.activity__icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  background: $color-primario-claro;
+  border-radius: $radio-pequeno;
+  color: $color-primario;
+  flex-shrink: 0;
+}
+
+.activity__body {
+  flex: 1;
+  min-width: 0;
+}
+
+.activity__title {
+  display: flex;
+  justify-content: space-between;
+  gap: $espaciado-xs;
+  font-size: $tamano-pequeno;
+  font-weight: $grosor-fuerte;
+}
+
+.activity__time {
+  font-size: $tamano-mini;
+  font-weight: $grosor-ligero;
+  color: $color-texto-suave;
+  white-space: nowrap;
+}
+
+.activity__text {
+  font-size: $tamano-menor;
+  color: $color-texto-suave;
+}
+
+.activity__meta {
+  display: flex;
+  align-items: center;
+  gap: $espaciado-xs;
+  margin-top: 4px;
+  font-size: $tamano-menor;
+  font-weight: $grosor-fuerte;
+}
+
+@include tablet {
+  .dashboard__cols {
+    grid-template-columns: 1fr;
+  }
+}

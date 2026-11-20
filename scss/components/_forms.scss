@@ -1,0 +1,280 @@
+
+@use '../abstracts/variables' as *;
+
+//Campo de formulario
+.field {
+  margin-bottom: $espaciado-md;
+}
+
+.field__label {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: $espaciado-sm;
+  margin-bottom: 6px;
+  font-weight: $grosor-medio;
+}
+
+.field__link {
+  font-size: $tamano-pequeno;
+  font-weight: $grosor-medio;
+  color: $color-primario;
+}
+
+// La caja gris donde va el icono y ademas el input
+.field__control {
+  display: flex;
+  align-items: center;
+  gap: $espaciado-sm;
+  padding: 12px $espaciado-md;
+  background: $color-gris-claro;
+  border: 1px solid transparent;
+  border-radius: $radio-medio;
+
+  // Cuando escribes dentro se pone blanca con borde azul
+  &:focus-within {
+    background: $color-blanco;
+    border-color: $color-primario;
+  }
+}
+
+.field__input {
+  flex: 1;
+  min-width: 0;
+  background: none;
+  border: none;
+  outline: none;
+}
+
+.field__icon,
+.field__toggle {
+  color: $color-texto-suave;
+}
+
+.field__toggle {
+  padding: 0;
+  background: none;
+  border: none;
+  cursor: pointer;
+}
+
+// Asterisco rojo de campo obligatorio
+.req {
+  color: $color-error;
+}
+
+// Formulario en dos o tres columnas
+.form--grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: $espaciado-md;
+
+  .field {
+    margin-bottom: 0;
+  }
+}
+
+.form--3 {
+  grid-template-columns: repeat(3, 1fr);
+}
+
+.field--full {
+  grid-column: 1 / -1;
+}
+
+// Fila de "Recordar este dispositivo" y ademas el  "SSO 256-bit"
+.form__row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: $espaciado-sm;
+  margin: $espaciado-md 0 $espaciado-lg;
+}
+
+.check {
+  display: flex;
+  align-items: center;
+  gap: $espaciado-xs;
+  font-size: $tamano-pequeno;
+  cursor: pointer;
+
+  input {
+    width: 16px;
+    height: 16px;
+    accent-color: $color-primario;
+  }
+}
+
+//Buscador
+.search {
+  display: flex;
+  align-items: center;
+  gap: $espaciado-xs;
+  min-width: 240px;
+  padding: 10px $espaciado-md;
+  background: $color-gris-claro;
+  border: 1px solid $color-borde;
+  border-radius: $radio-medio;
+  color: $color-texto-suave;
+}
+
+.search--wide {
+  flex: 1;
+}
+
+.search__input {
+  flex: 1;
+  min-width: 0;
+  background: none;
+  border: none;
+  outline: none;
+  color: $color-texto;
+}
+
+.search__key {
+  padding: 2px 6px;
+  background: $color-blanco;
+  border: 1px solid $color-borde;
+  border-radius: 6px;
+  font-size: $tamano-micro;
+}
+
+//Desplegable
+.select {
+  display: flex;
+  align-items: center;
+  gap: $espaciado-xs;
+  padding: 10px $espaciado-md;
+  background: $color-blanco;
+  border: 1px solid $color-borde;
+  border-radius: $radio-medio;
+  font-size: $tamano-pequeno;
+  color: $color-texto-suave;
+
+  select {
+    background: none;
+    border: none;
+    outline: none;
+    font-weight: $grosor-medio;
+    color: $color-texto;
+    cursor: pointer;
+  }
+}
+
+//Pestañas
+.tabs {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  flex-wrap: wrap;
+  padding: 4px;
+  background: $color-gris-claro;
+  border-radius: $radio-medio;
+}
+
+.tabs__item {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: $espaciado-xs;
+  padding: 10px $espaciado-md;
+  background: none;
+  border: none;
+  border-radius: $radio-pequeno;
+  font-size: $tamano-pequeno;
+  font-weight: $grosor-medio;
+  color: $color-texto-suave;
+  cursor: pointer;
+  white-space: nowrap;
+
+  // La pestaña seleccionada se pone blanca
+  &.is-active {
+    background: $color-blanco;
+    color: $color-primario;
+    box-shadow: $sombra-suave;
+  }
+}
+
+// Las dos pestañas del login Empresa / Cliente
+.tabs--pill {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  margin-bottom: $espaciado-md;
+  background: $color-primario-claro;
+}
+
+// Pestañas pequeñas Semanal / Mensual / Anual
+.tabs--mini .tabs__item {
+  padding: 7px 14px;
+  font-size: $tamano-menor;
+}
+
+// Pestañas que ocupan todo el ancho Configuración
+.tabs--block {
+  margin-bottom: $espaciado-lg;
+  background: $color-primario-claro;
+
+  .tabs__item {
+    flex: 1;
+  }
+}
+
+// Interruptor on/off
+.toggle {
+  position: relative;
+  display: inline-block;
+  flex-shrink: 0;
+
+  input {
+    position: absolute;
+    opacity: 0;
+  }
+
+  &__track {
+    display: block;
+    width: 48px;
+    height: 28px;
+    background: $color-borde;
+    border-radius: 999px;
+    cursor: pointer;
+
+    // La bolita blanca
+    &::before {
+      content: '';
+      position: absolute;
+      top: 3px;
+      left: 3px;
+      width: 22px;
+      height: 22px;
+      background: $color-blanco;
+      border-radius: 50%;
+      transition: transform 0.2s;
+    }
+  }
+
+  // Cuando está activado: fondo azul y bolita a la derecha
+  input:checked + &__track {
+    background: $color-primario;
+  }
+
+  input:checked + &__track::before {
+    transform: translateX(20px);
+  }
+}
+
+//Barra de filtros encima de las tablas
+.toolbar {
+  display: flex;
+  align-items: center;
+  gap: $espaciado-md;
+  flex-wrap: wrap;
+  padding: $espaciado-md;
+  margin-bottom: $espaciado-lg;
+  background: $color-blanco;
+  border: 1px solid $color-borde;
+  border-radius: $radio-grande;
+}
+
+.toolbar--split {
+  justify-content: space-between;
+}

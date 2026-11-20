@@ -1,0 +1,206 @@
+:root {
+  --nw-primario: #2563eb; /* $color-primario */
+  --nw-primario-oscuro: #1d4ed8; /* $color-primario-oscuro */
+  --nw-primario-suave: #dbe6fb; /* $color-primario-suave */
+  --nw-acento-claro: #38bdf8; /* el cian del degradado de la marca */
+  --nw-texto: #1f2937; /* $color-texto */
+  --nw-texto-suave: #8a94a6; /* $color-texto-suave */
+  --nw-borde: #e5e7eb; /* $color-borde */
+
+  /* Duraciones. Cortas: una microinteraccion larga molesta. */
+  --nw-rapido: 180ms;
+  --nw-medio: 400ms;
+  --nw-curva: cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.nw-sprite-sync {
+  width: 96px;
+  height: 96px;
+  background-repeat: no-repeat;
+
+  /* El navegador coge el WebP si lo entiende; si no, el PNG. */
+  background-image: url("sprite-sync.png");
+  background-image: image-set(
+    url("sprite-sync.webp") type("image/webp"),
+    url("sprite-sync.png") type("image/png")
+  );
+
+  background-size: 768px 96px; /* ancho total de la hoja */
+  background-position: 0 0; /* primera imagen */
+  animation: nw-sync 720ms steps(8) infinite;
+}
+
+@keyframes nw-sync {
+  to {
+    background-position: -768px 0;
+  }
+}
+
+/* Otros tamanos: se reescala la hoja entera y se ajusta el recorrido. */
+.nw-sprite-sync--sm {
+  width: 48px;
+  height: 48px;
+  background-size: 384px 48px;
+  animation-name: nw-sync-sm;
+}
+.nw-sprite-sync--lg {
+  width: 144px;
+  height: 144px;
+  background-size: 1152px 144px;
+  animation-name: nw-sync-lg;
+}
+@keyframes nw-sync-sm {
+  to {
+    background-position: -384px 0;
+  }
+}
+@keyframes nw-sync-lg {
+  to {
+    background-position: -1152px 0;
+  }
+}
+
+.nw-sprite-kpi {
+  width: 280px;
+  height: 160px;
+  background-repeat: no-repeat;
+
+  background-image: url("sprite-kpi.png");
+  background-image: image-set(
+    url("sprite-kpi.webp") type("image/webp"),
+    url("sprite-kpi.png") type("image/png")
+  );
+
+  background-size: 1680px 160px;
+  background-position: 0 0;
+  animation: nw-kpi 900ms steps(6, jump-none) forwards;
+  animation-play-state: paused;
+}
+
+.nw-sprite-kpi.is-activo {
+  animation-play-state: running;
+}
+
+@keyframes nw-kpi {
+  to {
+    background-position: -1400px 0;
+  } /* 5 saltos de 280px = ultima imagen */
+}
+
+.nw-icono {
+  width: var(--nw-icono-tam, 24px);
+  height: var(--nw-icono-tam, 24px);
+  opacity: 0.75;
+  transition:
+    opacity var(--nw-rapido) var(--nw-curva),
+    transform var(--nw-rapido) var(--nw-curva);
+}
+
+.nw-icono:hover,
+.nw-icono.is-activo {
+  opacity: 1;
+  transform: translateY(-2px) scale(1.06);
+}
+
+.nw-icono--sm {
+  --nw-icono-tam: 20px;
+}
+.nw-icono--lg {
+  --nw-icono-tam: 40px;
+}
+
+.nw-icono--girando {
+  animation: nw-girar 1.6s linear infinite;
+  opacity: 1;
+}
+@keyframes nw-girar {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.nw-entrada {
+  opacity: 0;
+  transform: translateY(16px) scale(0.98);
+  animation: nw-entrar 600ms var(--nw-curva) forwards;
+}
+@keyframes nw-entrar {
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* Escalonar la entrada de varias tarjetas seguidas. */
+.nw-entrada--2 {
+  animation-delay: 80ms;
+}
+.nw-entrada--3 {
+  animation-delay: 160ms;
+}
+.nw-entrada--4 {
+  animation-delay: 240ms;
+}
+
+.nw-logo .nw-onda {
+  stroke-dasharray: 100;
+  stroke-dashoffset: 100;
+  animation: nw-trazo 900ms var(--nw-curva) 150ms forwards;
+}
+.nw-logo .nw-nombre,
+.nw-logo .nw-sub {
+  opacity: 0;
+  transform: translateX(-10px);
+  animation: nw-entrar-x 500ms var(--nw-curva) forwards;
+}
+.nw-logo .nw-nombre {
+  animation-delay: 800ms;
+}
+.nw-logo .nw-sub {
+  animation-delay: 1050ms;
+}
+
+@keyframes nw-trazo {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+@keyframes nw-entrar-x {
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .nw-sprite-sync,
+  .nw-sprite-kpi,
+  .nw-icono,
+  .nw-icono--girando,
+  .nw-entrada,
+  .nw-logo .nw-onda,
+  .nw-logo .nw-nombre,
+  .nw-logo .nw-sub {
+    animation: none !important;
+    transition: none !important;
+  }
+
+  .nw-sprite-kpi {
+    background-position: -1400px 0;
+  }
+  .nw-entrada {
+    opacity: 1;
+    transform: none;
+  }
+  .nw-icono {
+    opacity: 1;
+  }
+  .nw-logo .nw-onda {
+    stroke-dashoffset: 0;
+  }
+  .nw-logo .nw-nombre,
+  .nw-logo .nw-sub {
+    opacity: 1;
+    transform: none;
+  }
+}

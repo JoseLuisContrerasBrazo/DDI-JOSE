@@ -1,0 +1,8 @@
+.env
+node_modules/
+*.log
+storage/media/*
+!storage/media/.gitkeep
+
+# Configuración personal del editor
+.vscode/

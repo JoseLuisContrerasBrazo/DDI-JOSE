@@ -1,0 +1,140 @@
+@use '../abstracts/variables' as *;
+
+.login {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 100vh;
+  padding: $espaciado-lg;
+  background: $color-fondo;
+}
+
+.login__card {
+  width: 100%;
+  max-width: $ancho-login;
+  padding: $espaciado-xl;
+}
+
+.login__brand {
+  margin-bottom: $espaciado-lg;
+  text-align: center;
+}
+
+.login__logo {
+  width: 110px;
+  margin: 0 auto $espaciado-xs;
+}
+
+.login__title {
+  font-size: 34px;
+  font-weight: $grosor-extra;
+  letter-spacing: -1px;
+}
+
+.login__subtitle {
+  margin-bottom: $espaciado-lg;
+  font-size: 17px;
+  color: $color-texto-suave;
+}
+
+// Caja azul clarito con la explicación del modo
+.alert {
+  display: flex;
+  gap: $espaciado-xs;
+  padding: $espaciado-sm $espaciado-md;
+  margin-bottom: $espaciado-lg;
+  background: $color-primario-claro;
+  border-radius: $radio-medio;
+  font-size: $tamano-pequeno;
+
+  .material-symbols-outlined {
+    color: $color-primario;
+  }
+}
+
+// Accesos directos del portal cliente
+.shortcuts {
+  padding: $espaciado-md;
+  background: $color-primario-claro;
+  border-radius: $radio-medio;
+}
+
+.shortcuts__head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: $espaciado-sm;
+  margin-bottom: $espaciado-sm;
+}
+
+.shortcuts__title {
+  display: flex;
+  gap: 6px;
+  font-size: $tamano-micro;
+  font-weight: $grosor-fuerte;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+  color: $color-texto-suave;
+
+  .material-symbols-outlined {
+    color: $color-primario;
+  }
+}
+
+.shortcuts__grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: $espaciado-xs;
+}
+
+.shortcut {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  padding: $espaciado-sm;
+  background: $color-blanco;
+  border-radius: $radio-pequeno;
+  font-size: $tamano-mini;
+  font-weight: $grosor-medio;
+
+  .material-symbols-outlined {
+    color: $color-primario;
+  }
+}
+
+// Separador con las rayitas a los lados
+.divider {
+  display: flex;
+  align-items: center;
+  gap: $espaciado-sm;
+  margin: $espaciado-lg 0 $espaciado-md;
+  font-size: $tamano-mini;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  color: $color-texto-suave;
+
+  &::before,
+  &::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: $color-borde;
+  }
+}
+
+// Botón de Active Directory
+.ad {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: $espaciado-xs;
+  padding: 12px;
+  background: $color-primario-claro;
+  border-radius: $radio-medio;
+  font-weight: $grosor-ligero;
+
+  .material-symbols-outlined {
+    color: $color-primario;
+  }
+}

@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Inicio - Netherwave ERP</title>
+  <link rel="stylesheet" href="css/main.css">
+  <link rel="stylesheet" href="../assets/anim/anim.css">
+</head>
+
+<body>
+  <div class="app">
+
+    <!-- BARRA LATERAL NAVEGACIÓN PRINCIPAL -->
+    <aside class="sidebar">
+      <div class="sidebar__brand"><img class="sidebar__logo" src="../assets/svg/netherwave-logo.svg" alt="Netherwave — ERP Business Management"></div>
+      <nav>
+        <ul class="sidebar__nav">
+          <li><a class="sidebar__link is-active" href="index.html"><img class="sidebar__icon" src="../assets/svg/inicio.svg" alt="" aria-hidden="true"><span>Inicio</span></a></li>
+          <li><a class="sidebar__link" href="clientes.html"><img class="sidebar__icon" src="../assets/svg/clientes.svg" alt="" aria-hidden="true"><span>Clientes</span></a></li>
+          <li><a class="sidebar__link" href="productos.html"><img class="sidebar__icon" src="../assets/svg/productos.svg" alt="" aria-hidden="true"><span>Productos</span></a></li>
+          <li><a class="sidebar__link" href="facturas.html"><img class="sidebar__icon" src="../assets/svg/facturas.svg" alt="" aria-hidden="true"><span>Facturas</span></a></li>
+          <li><a class="sidebar__link" href="configuracion.html"><img class="sidebar__icon" src="../assets/svg/configuracion.svg" alt="" aria-hidden="true"><span>Configuración</span></a></li>
+        </ul>
+      </nav>
+      <div class="sidebar__foot">
+        <p class="user__name"><span data-nombre-usuario>José Luis</span> - <span class="user__role">Administrador</span></p>
+        <a class="sidebar__logout" href="inicioSesion.html" id="cerrarSesion"><img class="sidebar__icon" src="../assets/svg/cerrar-sesion.svg" alt="" aria-hidden="true"><span>Cerrar sesión</span></a>
+      </div>
+    </aside>
+
+    <!-- CONTENIDO PRINCIPAL DEL DASHBOARD -->
+    <main class="app__body content">
+      <header class="page__head">
+        <div>
+          <p class="page__kicker">/ ERP Netherwave</p>
+          <p class="eyebrow">Panel Operativo Global - Lunes, 26 de octubre de 2026</p>
+          <h1 class="page__title">Bienvenido, <span data-nombre-usuario>José Luis</span></h1>
+          <p class="page__subtitle">Aquí tienes el balance actualizado de operaciones, facturación y stock para Netherwave.</p>
+        </div>
+        <div class="page__actions">
+          <button type="button" class="btn btn--ghost" id="motionToggle" aria-pressed="false">Reducir animaciones</button>
+          <button type="button" class="btn btn--ghost">Últimos 30 días</button>
+          <a class="btn btn--primary" href="facturas.html">+ Nueva Factura</a>
+        </div>
+      </header>
+
+      <!-- MÉTRICAS Y TARJETAS DE INDICADORES -->
+      <section>
+        <div class="panel__head">
+          <h2 class="panel__title">Indicadores del mes</h2>
+        </div>
+        <ul class="stats">
+          <li class="stat">
+            <p class="stat__label">Ventas del mes:</p>
+            <p class="stat__value">1.250€</p>
+            <p class="stat__foot">(+12.5% vs mes anterior)</p>
+          </li>
+          <li class="stat">
+            <p class="stat__label">Clientes activos:</p>
+            <p class="stat__value">48</p>
+            <p class="stat__foot">(+1 este mes)</p>
+          </li>
+          <li class="stat stat--warning">
+            <p class="stat__label">Stock bajo:</p>
+            <p class="stat__value">12</p>
+            <p class="stat__foot">(Requiere reposición)</p>
+          </li>
+          <li class="stat stat--danger">
+            <p class="stat__label">Facturas pendientes:</p>
+            <p class="stat__value">7</p>
+            <p class="stat__foot">(1 vencida)</p>
+          </li>
+        </ul>
+      </section>
+
+      <div class="dashboard__cols">
+
+        <!-- SECCIÓN GRÁFICO DE RENDIMIENTO COMERCIAL -->
+        <section class="panel">
+          <div class="panel__head">
+            <div>
+              <h2 class="panel__title">Gráfico de ventas</h2>
+              <p class="panel__subtitle">Rendimiento comercial proyectado frente a cobros liquidados</p>
+            </div>
+            <div class="tabs tabs--mini">
+              <button type="button" class="tabs__item">Semanal</button>
+              <button type="button" class="tabs__item is-active">Mensual</button>
+              <button type="button" class="tabs__item">Anual</button>
+            </div>
+          </div>
+
+          <div class="resume">
+            <div>
+              <p class="resume__label">VOLUMEN ACUMULADO:</p>
+              <p class="resume__value">18.420€ <span class="badge badge--success">(+8.4%)</span></p>
+            </div>
+            <div>
+              <p class="resume__label">PROMEDIO SEMANAL:</p>
+              <p class="resume__value">4.605€ <span class="badge badge--info">(Estable)</span></p>
+            </div>
+          </div>
+
+          <div class="sales-chart" role="img" aria-label="Gráfico de barras de ventas mensuales: enero 10.000 euros, febrero 12.000, marzo 15.000, abril 14.000, mayo 17.000 y junio 18.420 euros">
+            <div class="sales-chart__y-axis"><span>20.000 €</span><span>15.000 €</span><span>10.000 €</span><span>5.000 €</span><span>0 €</span></div>
+            <div class="sales-chart__plot">
+              <div class="sales-chart__gridlines"><i></i><i></i><i></i><i></i><i></i></div>
+              <div class="sales-chart__bars">
+                <div class="sales-chart__bar" style="--bar-height:50%"><span>10.000 €</span><i></i><small>Ene</small></div>
+                <div class="sales-chart__bar" style="--bar-height:60%"><span>12.000 €</span><i></i><small>Feb</small></div>
+                <div class="sales-chart__bar" style="--bar-height:75%"><span>15.000 €</span><i></i><small>Mar</small></div>
+                <div class="sales-chart__bar" style="--bar-height:70%"><span>14.000 €</span><i></i><small>Abr</small></div>
+                <div class="sales-chart__bar" style="--bar-height:85%"><span>17.000 €</span><i></i><small>May</small></div>
+                <div class="sales-chart__bar is-current" style="--bar-height:92.1%"><span>18.420 €</span><i></i><small>Jun</small></div>
+              </div>
+            </div>
+            <div class="sales-chart__legend"><span><i></i> Periodos anteriores</span><span><i></i> Mes actual</span></div>
+          </div>
+        </section>
+
+        <!-- REGISTRO DE ACTIVIDADES RECIENTES -->
+        <section class="panel">
+          <div class="panel__head">
+            <div>
+              <h2 class="panel__title">Últimas actividades</h2>
+              <p class="panel__subtitle">Flujo operativo y registros en tiempo real</p>
+            </div>
+          </div>
+          <ul class="activity">
+            <li class="activity__item">
+              <div class="activity__body">
+                <p class="activity__title">Factura #F-2026-... <span class="activity__time">(Hace 15 min)</span></p>
+                <p class="activity__text">- Emitida a Construcciones Guadaíra: 450€ Emitida</p>
+              </div>
+            </li>
+            <li class="activity__item">
+              <div class="activity__body">
+                <p class="activity__title">Nuevo cliente registrado <span class="activity__time">(Hace 1h)</span></p>
+                <p class="activity__text">- Promociones Aljarafe: Alta cuenta</p>
+              </div>
+            </li>
+            <li class="activity__item">
+              <div class="activity__body">
+                <p class="activity__title">Stock actualizado <span class="activity__time">(Hace 2h)</span></p>
+                <p class="activity__text">- Saco de escayola: Quedan 2 uds</p>
+              </div>
+            </li>
+            <li class="activity__item">
+              <div class="activity__body">
+                <p class="activity__title">Cobro recibido <span class="activity__time">(Hace 4h)</span></p>
+                <p class="activity__text">- Reformas Triana: 1.820€ Completado</p>
+              </div>
+            </li>
+            <li class="activity__item">
+              <div class="activity__body">
+                <p class="activity__title">Pedido enviado <span class="activity__time">(Ayer)</span></p>
+                <p class="activity__text">- Construcciones Guadaíra: En tránsito</p>
+              </div>
+            </li>
+          </ul>
+        </section>
+
+      </div>
+
+
+
+      <!-- CENTRO MULTIMEDIA: reproductor accesible y animaciones del sistema -->
+      <section class="panel nw-media-panel" aria-labelledby="mediaPanelTitle">
+        <div class="panel__head">
+          <div>
+            <h2 class="panel__title" id="mediaPanelTitle">Centro multimedia</h2>
+            <p class="panel__subtitle">Recursos visuales y animaciones optimizadas de Netherwave</p>
+          </div>
+          <span class="nw-media-panel__status"><span aria-hidden="true"></span> Recursos locales</span>
+        </div>
+        <div class="nw-media-grid">
+          <div class="nw-media-preview">
+            <video id="nwMediaPreview" preload="metadata" poster="../assets/media/login-netherwave-poster.webp"
+                   aria-label="Vista previa del fondo multimedia corporativo de Netherwave">
+              <source src="../assets/media/login-netherwave-ambient.webm" type="video/webm">
+              <source src="../assets/media/login-netherwave-ambient.mp4" type="video/mp4">
+              Tu navegador no admite la reproducción de vídeo.
+            </video>
+            <!-- Sonido ambiental: el vídeo no lleva pista de audio; este audio se sincroniza con el reproductor (app.js) -->
+            <audio id="nwMediaAudio" preload="metadata" muted>
+              <source src="../assets/media/ambiente-netherwave.ogg" type="audio/ogg">
+              <source src="../assets/media/ambiente-netherwave.mp3" type="audio/mpeg">
+            </audio>
+            <div class="nw-media-controls" aria-label="Controles del reproductor">
+              <button type="button" id="nwMediaPlay" class="btn btn--primary" aria-label="Reproducir vídeo">Reproducir</button>
+              <button type="button" id="nwMediaMute" class="btn btn--ghost" aria-pressed="true">Activar sonido</button>
+              <label class="nw-media-seek">Progreso <input id="nwMediaSeek" type="range" min="0" max="100" step="0.1" value="0" aria-label="Posición del vídeo"></label>
+              <label class="nw-media-volume">Volumen <input id="nwMediaVolume" type="range" min="0" max="1" step="0.05" value="0.7"></label>
+              <span id="nwMediaTime" class="nw-media-time" aria-live="off">0:00 / 0:00</span>
+            </div>
+          </div>
+          <div class="nw-motion-demo">
+            <div class="nw-motion-demo__brand">
+              <img src="../assets/anim/logo-netherwave-anim.svg" alt="Logotipo Netherwave animado" width="180" height="58" loading="lazy">
+              <div>
+                <strong>Identidad en movimiento</strong>
+                <span>Animación vectorial SVG</span>
+              </div>
+            </div>
+            <div class="nw-motion-demo__sync">
+              <span class="nw-sprite-sync nw-sprite-sync--sm" role="img" aria-label="Animación de sincronización"></span>
+              <div><strong>Sincronización de recursos</strong><span>Sprite WebP/PNG optimizado</span></div>
+            </div>
+            <p>Las animaciones respetan la preferencia del sistema para reducir movimiento. Puedes cambiarla con el control de la cabecera.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- RESUMEN DE INVENTARIO Y CARTERA DE CLIENTES -->
+      <section class="dashboard__overview">
+        <article class="panel overview-card">
+          <div class="panel__head">
+            <div>
+              <h2 class="panel__title">Resumen de inventario</h2>
+              <p class="panel__subtitle">Disponibilidad de los productos registrados</p>
+            </div>
+            <a class="btn btn--ghost" href="productos.html">Ver catálogo</a>
+          </div>
+          <div class="overview-kpis">
+            <div><span class="overview-kpis__label">Referencias</span><strong>27</strong></div>
+            <div><span class="overview-kpis__label">Unidades físicas</span><strong>13.412</strong></div>
+            <div><span class="overview-kpis__label">Stock crítico</span><strong class="overview-kpis__warning">4</strong></div>
+          </div>
+          <div class="category-breakdown" aria-label="Distribución de productos por categoría">
+            <div class="category-breakdown__row"><span>Sacos</span><div class="category-breakdown__track"><i style="--category-width:100.00%"></i></div><strong>6</strong></div>
+            <div class="category-breakdown__row"><span>Áridos</span><div class="category-breakdown__track"><i style="--category-width:66.67%"></i></div><strong>4</strong></div>
+            <div class="category-breakdown__row"><span>Aislantes</span><div class="category-breakdown__track"><i style="--category-width:66.67%"></i></div><strong>4</strong></div>
+            <div class="category-breakdown__row"><span>Fontanería</span><div class="category-breakdown__track"><i style="--category-width:66.67%"></i></div><strong>4</strong></div>
+            <div class="category-breakdown__row"><span>Prefabricados</span><div class="category-breakdown__track"><i style="--category-width:50.00%"></i></div><strong>3</strong></div>
+            <div class="category-breakdown__row"><span>Ladrillos</span><div class="category-breakdown__track"><i style="--category-width:50.00%"></i></div><strong>3</strong></div>
+            <div class="category-breakdown__row"><span>Solerías</span><div class="category-breakdown__track"><i style="--category-width:50.00%"></i></div><strong>3</strong></div>
+          </div>
+          <div class="overview-list">
+            <div class="overview-list__item"><span class="overview-list__dot overview-list__dot--warning"></span><span><strong>Arqueta</strong><small>MAT-FON-04 · Stock bajo</small></span><b>1 uds.</b></div>
+            <div class="overview-list__item"><span class="overview-list__dot overview-list__dot--warning"></span><span><strong>Saco de escayola</strong><small>MAT-SAC-06 · Stock bajo</small></span><b>2 uds.</b></div>
+            <div class="overview-list__item"><span class="overview-list__dot overview-list__dot--warning"></span><span><strong>Albero</strong><small>MAT-ARI-04 · Stock bajo</small></span><b>3 uds.</b></div>
+            <div class="overview-list__item"><span class="overview-list__dot overview-list__dot--warning"></span><span><strong>Celosía</strong><small>MAT-PRE-04 · Stock bajo</small></span><b>4 uds.</b></div>
+          </div>
+        </article>
+
+        <article class="panel overview-card">
+          <div class="panel__head">
+            <div>
+              <h2 class="panel__title">Cartera de clientes</h2>
+              <p class="panel__subtitle">Empresas y actividad comercial</p>
+            </div>
+            <a class="btn btn--ghost" href="clientes.html">Ver clientes</a>
+          </div>
+          <div class="client-summary">
+            <div class="client-summary__total"><strong>3</strong><span>Clientes activos</span></div>
+            <div class="client-summary__trend"><span>+1</span><small>alta este mes</small></div>
+          </div>
+          <div class="client-ranking">
+            <div class="client-ranking__item"><span class="client-ranking__avatar">PA</span><span><strong>Promociones Aljarafe S.A.</strong><small>Promoción inmobiliaria</small></span><b>2.541,00 €</b></div>
+            <div class="client-ranking__item"><span class="client-ranking__avatar">CG</span><span><strong>Construcciones Guadaíra S.L.</strong><small>Construcción y obra nueva</small></span><b>1.512,50 €</b></div>
+            <div class="client-ranking__item"><span class="client-ranking__avatar">RT</span><span><strong>Reformas Triana S.L.</strong><small>Reformas y rehabilitación</small></span><b>786,50 €</b></div>
+          </div>
+          <div class="overview-footnote">Importes de facturación asociados a los clientes de muestra.</div>
+        </article>
+      </section>
+
+            <!-- VISTA RESUMIDA DE FACTURAS -->
+      <section class="panel panel--flush">
+        <div class="panel__inner">
+          <h2 class="panel__title">Facturas y Solicitudes Recientes</h2>
+        </div>
+        <div class="table-wrap">
+          <table class="table">
+            <thead>
+              <tr>
+                <th>CÓDIGO</th>
+                <th>CLIENTE</th>
+                <th>CONCEPTO</th>
+                <th>FECHA EMISIÓN</th>
+                <th>IMPORTE</th>
+                <th>ESTADO</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td class="is-primary is-strong">#F-2026-00124</td>
+                <td class="is-strong">Construcciones Guadaíra S.L.</td>
+                <td>Suministro de áridos y cemento</td>
+                <td>14/10/2026</td>
+                <td class="is-strong">1.512,50€</td>
+                <td><span class="badge badge--success">Cobrada</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+
+  </div>
+
+  <script src="app.js"></script>
+  <script src="roles.js"></script>
+</body>
+
+</html>

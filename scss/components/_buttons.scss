@@ -1,0 +1,133 @@
+@use '../abstracts/variables' as *;
+
+// Botones
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: $espaciado-xs;
+  padding: 12px $espaciado-md;
+  background: $color-blanco;
+  border: 1px solid transparent;
+  border-radius: $radio-medio;
+  font-size: $tamano-pequeno;
+  font-weight: $grosor-fuerte;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+// Botón azul relleno
+.btn--primary {
+  background: $color-primario;
+  color: $color-blanco;
+
+  &:hover {
+    background: $color-primario-oscuro;
+  }
+}
+
+// Botón azul con borde y dos líneas de texto
+.btn--outline {
+  flex-direction: column;
+  gap: 2px;
+  width: 100%;
+  background: $color-primario-claro;
+  border-color: $color-primario;
+  color: $color-primario;
+}
+
+// Botón azul con borde y dos líneas de texto
+.btn__main {
+  display: flex;
+  align-items: center;
+  gap: $espaciado-xs;
+}
+
+.btn__sub {
+  font-size: $tamano-mini;
+  font-weight: $grosor-ligero;
+}
+
+// Botón blanco con borde gris
+.btn--ghost {
+  border-color: $color-borde;
+  color: $color-texto;
+
+  &:hover {
+    background: $color-gris-claro;
+  }
+}
+
+// Botón azul clarito que ocupa todo el ancho
+.btn--soft {
+  width: 100%;
+  margin-top: $espaciado-md;
+  background: $color-primario-claro;
+  color: $color-primario;
+}
+
+// Botón que solo lleva un icono
+.icon-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  width: 40px;
+  height: 40px;
+  background: $color-blanco;
+  border: 1px solid $color-borde;
+  border-radius: $radio-medio;
+  color: $color-texto-suave;
+  cursor: pointer;
+
+  &:hover {
+    background: $color-gris-claro;
+    color: $color-texto;
+  }
+
+  &.is-active {
+    background: $color-primario-claro;
+    border-color: $color-primario;
+    color: $color-primario;
+  }
+}
+
+// Puntito azul de las notificaciones
+.has-dot::after {
+  content: '';
+  position: absolute;
+  top: 7px;
+  right: 7px;
+  width: 8px;
+  height: 8px;
+  background: $color-primario;
+  border-radius: 50%;
+}
+
+// Botones redondos de filtrar por categoría (Productos)
+.chips {
+  display: flex;
+  gap: $espaciado-xs;
+  flex-wrap: wrap;
+}
+
+.chip {
+  padding: 9px 14px;
+  background: $color-gris-claro;
+  border: none;
+  border-radius: 999px;
+  font-size: $tamano-menor;
+  font-weight: $grosor-medio;
+  color: $color-texto-suave;
+  cursor: pointer;
+
+  &:hover {
+    background: $color-primario-claro;
+    color: $color-primario;
+  }
+
+  &.is-active {
+    background: $color-primario;
+    color: $color-blanco;
+  }
+}

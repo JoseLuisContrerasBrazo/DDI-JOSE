@@ -1,0 +1,10 @@
+@use '../abstracts/variables' as *;
+
+// La fila de la factura que se esta vencida va con fondo rojo clarito
+.table tbody tr.is-danger-row {
+  background: $color-error-fila;
+
+  &:hover {
+    background: $color-error-fondo;
+  }
+}

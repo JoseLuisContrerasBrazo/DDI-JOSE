@@ -1,0 +1,30 @@
+@use '../abstracts/variables' as *;
+@use '../abstracts/mixins' as *;
+
+// Historial de movimientos y ademas aviso de pedidos automáticos
+.productos__cols {
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+  gap: $espaciado-lg;
+  align-items: start;
+}
+
+.moves__item {
+  display: flex;
+  align-items: center;
+  gap: $espaciado-xs;
+  padding: $espaciado-sm 0;
+  font-size: $tamano-pequeno;
+}
+
+.moves__time {
+  margin-left: auto;
+  font-size: $tamano-mini;
+  color: $color-texto-suave;
+}
+
+@include tablet {
+  .productos__cols {
+    grid-template-columns: 1fr;
+  }
+}

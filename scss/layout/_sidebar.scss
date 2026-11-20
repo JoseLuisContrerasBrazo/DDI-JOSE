@@ -1,0 +1,80 @@
+@use '../abstracts/variables' as *;
+
+.sidebar {
+  display: flex;
+  flex-direction: column;
+  padding: $espaciado-md;
+  background: $color-blanco;
+  border-right: 1px solid $color-borde;
+}
+
+// Logo y nombre del ERP
+.sidebar__brand {
+  display: flex;
+  align-items: center;
+  gap: $espaciado-sm;
+  padding: $espaciado-sm;
+  margin-bottom: $espaciado-lg;
+}
+
+.sidebar__logo {
+  width: 36px;
+}
+
+.sidebar__name {
+  font-size: $tamano-base;
+  font-weight: $grosor-extra;
+  line-height: 1.2;
+  color: $color-primario;
+}
+
+// Lista de enlaces
+.sidebar__nav {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.sidebar__link {
+  display: flex;
+  align-items: center;
+  gap: $espaciado-sm;
+  padding: 12px $espaciado-md;
+  border-radius: $radio-medio;
+  font-weight: $grosor-ligero;
+
+  &:hover {
+    background: $color-gris-claro;
+  }
+
+  // El enlace de la página en la que estás
+  &.is-active {
+    background: $color-primario-claro;
+    color: $color-primario;
+    font-weight: $grosor-medio;
+  }
+}
+
+// Zona de abajo: usuario y cerrar sesión
+.sidebar__foot {
+  margin-top: auto;
+  padding-top: $espaciado-md;
+  border-top: 1px solid $color-borde;
+}
+
+.sidebar__logout {
+  display: flex;
+  align-items: center;
+  gap: $espaciado-sm;
+  width: 100%;
+  margin-top: $espaciado-sm;
+  padding: $espaciado-sm;
+  background: none;
+  border: none;
+  border-radius: $radio-pequeno;
+  cursor: pointer;
+
+  &:hover {
+    background: $color-gris-claro;
+  }
+}

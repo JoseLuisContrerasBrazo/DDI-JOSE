@@ -1,0 +1,954 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>T-3.5 Animaciones a partir de imágenes fijas - Netherwave ERP</title>
+    <link rel="stylesheet" href="anim.css" />
+    <style>
+      /* Estilos solo de esta página de demostración. Lo que se entrega al
+     proyecto es anim.css. Los colores salen de las mismas variables. */
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        padding: 0 20px 80px;
+        background: #f8fafc; /* $color-fondo */
+        color: var(--nw-texto);
+        font:
+          16px/1.6 "Inter",
+          system-ui,
+          -apple-system,
+          "Segoe UI",
+          sans-serif;
+      }
+      .envoltorio {
+        max-width: 900px;
+        margin: 0 auto;
+      }
+
+      header.portada {
+        display: flex;
+        gap: 24px;
+        align-items: center;
+        flex-wrap: wrap;
+        padding: 48px 0 32px;
+        border-bottom: 1px solid var(--nw-borde);
+      }
+      header.portada img {
+        border-radius: 8px;
+      }
+      header.portada h1 {
+        margin: 0 0 6px;
+        font-size: 26px;
+        font-weight: 800;
+        letter-spacing: -0.5px;
+      }
+      header.portada p {
+        margin: 0;
+        color: var(--nw-texto-suave);
+        font-size: 14px;
+      }
+
+      h2 {
+        margin: 48px 0 6px;
+        font-size: 20px;
+        font-weight: 700;
+      }
+      h2 .num {
+        display: inline-block;
+        width: 28px;
+        height: 28px;
+        margin-right: 10px;
+        border-radius: 50%;
+        background: var(--nw-primario);
+        color: #fff;
+        font-size: 14px;
+        font-weight: 700;
+        line-height: 28px;
+        text-align: center;
+      }
+      .sub {
+        margin: 0 0 20px 38px;
+        color: var(--nw-texto-suave);
+        font-size: 14px;
+      }
+
+      .panel {
+        background: #fff;
+        border: 1px solid var(--nw-borde);
+        border-radius: 16px;
+        padding: 24px;
+        margin-left: 38px;
+      }
+      .fila {
+        display: flex;
+        gap: 24px;
+        align-items: center;
+        flex-wrap: wrap;
+      }
+      .etiqueta {
+        font-size: 11px;
+        text-transform: uppercase;
+        letter-spacing: 1.2px;
+        color: var(--nw-texto-suave);
+        font-weight: 600;
+        margin: 0 0 12px;
+      }
+      .tiras {
+        display: flex;
+        gap: 8px;
+        flex-wrap: wrap;
+      }
+      .tiras img {
+        background: #f8fafc;
+        border: 1px solid var(--nw-borde);
+        border-radius: 8px;
+      }
+      .hoja {
+        max-width: 100%;
+        height: auto;
+        border: 1px solid var(--nw-borde);
+        border-radius: 8px;
+        background: #f8fafc;
+      }
+
+      button {
+        background: var(--nw-primario);
+        color: #fff;
+        border: 0;
+        border-radius: 8px;
+        padding: 10px 16px;
+        font: inherit;
+        font-size: 14px;
+        font-weight: 600;
+        cursor: pointer;
+        transition: background var(--nw-rapido);
+      }
+      button:hover {
+        background: var(--nw-primario-oscuro);
+      }
+      button:focus-visible {
+        outline: 2px solid var(--nw-primario);
+        outline-offset: 2px;
+      }
+      button.sec {
+        background: #fff;
+        color: var(--nw-texto);
+        border: 1px solid var(--nw-borde);
+      }
+      button.sec:hover {
+        background: #f1f2f4;
+      }
+
+      table {
+        width: 100%;
+        border-collapse: collapse;
+        font-size: 14px;
+      }
+      th,
+      td {
+        padding: 10px 8px;
+        text-align: right;
+        border-bottom: 1px solid var(--nw-borde);
+      }
+      th:first-child,
+      td:first-child {
+        text-align: left;
+      }
+      th {
+        color: var(--nw-texto-suave);
+        font-weight: 600;
+        font-size: 11px;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+      }
+      .bien {
+        color: var(--nw-primario);
+        font-weight: 700;
+      }
+
+      .iconos {
+        display: flex;
+        gap: 28px;
+        flex-wrap: wrap;
+      }
+      .iconos figure {
+        margin: 0;
+        text-align: center;
+        width: 84px;
+      }
+      .iconos figcaption {
+        font-size: 12px;
+        color: var(--nw-texto-suave);
+        margin-top: 8px;
+      }
+
+      .nota {
+        margin: 14px 0 0 38px;
+        padding: 14px 16px;
+        border-left: 3px solid var(--nw-primario);
+        background: #eff4ff;
+        border-radius: 0 8px 8px 0;
+        font-size: 14px;
+      }
+      code {
+        background: #eff4ff;
+        padding: 2px 6px;
+        border-radius: 4px;
+        font-size: 13px;
+        color: var(--nw-primario-oscuro);
+      }
+
+      html.sin-movimiento * {
+        animation: none !important;
+        transition: none !important;
+      }
+      .marco {
+        overflow: hidden;
+        border-radius: 12px;
+        border: 1px solid var(--nw-borde);
+        width: 280px;
+      }
+      .marco img {
+        display: block;
+        width: 100%;
+        height: auto;
+      }
+    </style>
+  </head>
+  <body>
+    <!-- El sprite va pegado aquí para que la página funcione también abriéndola
+     con doble clic. Es una copia exacta de icons-sprite.svg, que es el
+     archivo que se usa en el proyecto. -->
+    <svg
+      xmlns="http://www.w3.org/2000/svg"
+      aria-hidden="true"
+      style="position: absolute; width: 0; height: 0; overflow: hidden"
+    >
+      <symbol
+        id="ico-inicio"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="url(#grad-inicio)"
+        stroke-width="1.8"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+      >
+        <defs>
+          <linearGradient
+            id="grad-inicio"
+            x1="3"
+            x2="21"
+            y1="4"
+            y2="20"
+            gradientUnits="userSpaceOnUse"
+          >
+            <stop stop-color="#38bdf8" />
+            <stop offset="1" stop-color="#2563eb" />
+          </linearGradient>
+        </defs>
+        <path
+          d="M3.5 10.8 12 3.7l8.5 7.1m-15-1.3v10.2h13V9.5M9.2 19.7v-6.1h5.6v6.1"
+        />
+      </symbol>
+      <symbol
+        id="ico-clientes"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="url(#grad-clientes)"
+        stroke-width="1.8"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+      >
+        <defs>
+          <linearGradient
+            id="grad-clientes"
+            x1="3"
+            x2="21"
+            y1="4"
+            y2="20"
+            gradientUnits="userSpaceOnUse"
+          >
+            <stop stop-color="#38bdf8" />
+            <stop offset="1" stop-color="#2563eb" />
+          </linearGradient>
+        </defs>
+        <circle cx="9" cy="8" r="3.1" />
+        <path
+          d="M3.5 19.5v-1.2a5.5 5.5 0 0 1 11 0v1.2zM15.2 5.3a3.1 3.1 0 0 1 0 5.9M17 14a5.3 5.3 0 0 1 3.5 5v.5h-3"
+        />
+      </symbol>
+      <symbol
+        id="ico-productos"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="url(#grad-productos)"
+        stroke-width="1.8"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+      >
+        <defs>
+          <linearGradient
+            id="grad-productos"
+            x1="3"
+            x2="21"
+            y1="4"
+            y2="20"
+            gradientUnits="userSpaceOnUse"
+          >
+            <stop stop-color="#38bdf8" />
+            <stop offset="1" stop-color="#2563eb" />
+          </linearGradient>
+        </defs>
+        <path
+          d="m12 3.5 8 4.2v8.6l-8 4.2-8-4.2V7.7zM4.3 7.9l7.7 4.2 7.7-4.2M12 12.1v8.1M8 5.6l8 4.3"
+        />
+      </symbol>
+      <symbol
+        id="ico-facturas"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="url(#grad-facturas)"
+        stroke-width="1.8"
+      >
+        <defs>
+          <linearGradient
+            id="grad-facturas"
+            x1="3"
+            x2="21"
+            y1="4"
+            y2="20"
+            gradientUnits="userSpaceOnUse"
+          >
+            <stop stop-color="#38bdf8" />
+            <stop offset="1" stop-color="#2563eb" />
+          </linearGradient>
+        </defs>
+        <path
+          stroke-linejoin="round"
+          d="M6 3.5h9l3 3v14l-3-1.7-3 1.7-3-1.7-3 1.7z"
+        />
+        <path stroke-linecap="round" d="M14.8 3.8v3.4h3.1M9 11h6m-6 3.5h6" />
+      </symbol>
+      <symbol
+        id="ico-configuracion"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="url(#grad-configuracion)"
+        stroke-width="1.55"
+        stroke-linejoin="round"
+      >
+        <defs>
+          <linearGradient
+            id="grad-configuracion"
+            x1="3"
+            x2="21"
+            y1="4"
+            y2="20"
+            gradientUnits="userSpaceOnUse"
+          >
+            <stop stop-color="#38bdf8" />
+            <stop offset="1" stop-color="#2563eb" />
+          </linearGradient>
+        </defs>
+        <path
+          d="M10 3.8h4l.6 2.1a6.7 6.7 0 0 1 1.5.9l2.1-.6 2 3.5-1.5 1.6v1.8l1.5 1.6-2 3.5-2.1-.6a6.7 6.7 0 0 1-1.5.9l-.6 2.1h-4l-.6-2.1a6.7 6.7 0 0 1-1.5-.9l-2.1.6-2-3.5 1.5-1.6v-1.8L3.8 9.7l2-3.5 2.1.6a6.7 6.7 0 0 1 1.5-.9z"
+        />
+        <circle cx="12" cy="12.2" r="2.7" stroke-width="1.8" />
+      </symbol>
+      <symbol
+        id="ico-cerrar-sesion"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="url(#grad-cerrar-sesion)"
+        stroke-width="1.8"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+      >
+        <defs>
+          <linearGradient
+            id="grad-cerrar-sesion"
+            x1="3"
+            x2="21"
+            y1="4"
+            y2="20"
+            gradientUnits="userSpaceOnUse"
+          >
+            <stop stop-color="#38bdf8" />
+            <stop offset="1" stop-color="#2563eb" />
+          </linearGradient>
+        </defs>
+        <path
+          d="M10 4H5.5A1.5 1.5 0 0 0 4 5.5v13A1.5 1.5 0 0 0 5.5 20H10m3-11.8 4 3.8-4 3.8M8.5 12H20"
+        />
+      </symbol>
+    </svg>
+
+    <div class="envoltorio">
+      <header class="portada">
+        <img
+          id="logo"
+          src="logo-netherwave-anim.svg"
+          width="300"
+          height="80"
+          alt="Netherwave"
+        />
+        <div>
+          <h1>Animaciones a partir de imágenes fijas</h1>
+          <p>
+            Netherwave · Equipo 02 · Sprint 3 · Tarea T-3.5 · Criterio de
+            evaluación f)
+          </p>
+          <p>Marcos Martínez Cossío — Especialista en Interactividad</p>
+        </div>
+      </header>
+
+      <p style="margin: 28px 0 0; max-width: 62ch">
+        Todo lo que se mueve en esta página sale de dibujos quietos. No hay ni
+        un vídeo ni un GIF: las imágenes están paradas y el movimiento lo pone
+        el CSS. Así pesan mucho menos y el navegador las mueve sin esfuerzo.
+      </p>
+      <p style="margin: 16px 0 0">
+        <button id="btn-movimiento" aria-pressed="false">
+          Apagar el movimiento
+        </button>
+        <span
+          style="
+            color: var(--nw-texto-suave);
+            font-size: 14px;
+            margin-left: 10px;
+          "
+        >
+          hace lo mismo que el ajuste del sistema «reducir movimiento»
+        </span>
+      </p>
+
+      <h2>
+        <span class="num">1</span>Hoja de sprites con <code>steps()</code>
+      </h2>
+      <p class="sub">8 dibujos quietos → un icono que gira sin parar.</p>
+
+      <div class="panel">
+        <p class="etiqueta">Punto de partida: 8 imágenes fijas de 96 × 96</p>
+        <div class="tiras">
+          <img
+            src="frames/sync-01.png"
+            width="56"
+            height="56"
+            alt="Fotograma 1"
+            loading="lazy"
+            decoding="async"
+          />
+          <img
+            src="frames/sync-02.png"
+            width="56"
+            height="56"
+            alt="Fotograma 2"
+            loading="lazy"
+            decoding="async"
+          />
+          <img
+            src="frames/sync-03.png"
+            width="56"
+            height="56"
+            alt="Fotograma 3"
+            loading="lazy"
+            decoding="async"
+          />
+          <img
+            src="frames/sync-04.png"
+            width="56"
+            height="56"
+            alt="Fotograma 4"
+            loading="lazy"
+            decoding="async"
+          />
+          <img
+            src="frames/sync-05.png"
+            width="56"
+            height="56"
+            alt="Fotograma 5"
+            loading="lazy"
+            decoding="async"
+          />
+          <img
+            src="frames/sync-06.png"
+            width="56"
+            height="56"
+            alt="Fotograma 6"
+            loading="lazy"
+            decoding="async"
+          />
+          <img
+            src="frames/sync-07.png"
+            width="56"
+            height="56"
+            alt="Fotograma 7"
+            loading="lazy"
+            decoding="async"
+          />
+          <img
+            src="frames/sync-08.png"
+            width="56"
+            height="56"
+            alt="Fotograma 8"
+            loading="lazy"
+            decoding="async"
+          />
+        </div>
+
+        <p class="etiqueta" style="margin-top: 24px">
+          Las 8 pegadas en un solo archivo (768 × 96)
+        </p>
+        <img
+          class="hoja"
+          src="sprite-sync.png"
+          width="768"
+          height="96"
+          alt="Hoja de sprites con los ocho fotogramas en fila"
+          loading="lazy"
+          decoding="async"
+        />
+
+        <p class="etiqueta" style="margin-top: 24px">
+          Resultado en el navegador
+        </p>
+        <div class="fila">
+          <div
+            class="nw-sprite-sync nw-sprite-sync--sm"
+            role="img"
+            aria-label="Sincronizando"
+          ></div>
+          <div
+            class="nw-sprite-sync"
+            role="img"
+            aria-label="Sincronizando"
+          ></div>
+          <div
+            class="nw-sprite-sync nw-sprite-sync--lg"
+            role="img"
+            aria-label="Sincronizando"
+          ></div>
+          <p
+            style="
+              color: var(--nw-texto-suave);
+              font-size: 14px;
+              margin: 0;
+              max-width: 24ch;
+            "
+          >
+            Los tres tamaños salen del mismo archivo: solo cambia la escala del
+            fondo.
+          </p>
+        </div>
+      </div>
+
+      <div class="nota">
+        <strong>Lo importante:</strong> la caja mide 96 px pero el fondo mide
+        768 px, así que solo se ve un dibujo cada vez. La animación mueve ese
+        fondo 768 px a la izquierda en <code>steps(8)</code>, o sea en 8 saltos
+        secos. Sin <code>steps()</code> el fondo se deslizaría suave y se verían
+        dos dibujos a la vez, cortados.
+      </div>
+
+      <h2><span class="num">2</span>Secuencia que se reproduce una sola vez</h2>
+      <p class="sub">
+        6 dibujos quietos → una tarjeta del panel cuyas barras crecen al
+        aparecer.
+      </p>
+
+      <div class="panel">
+        <p class="etiqueta">Las 6 imágenes fijas de partida</p>
+        <div class="tiras">
+          <img
+            src="frames/kpi-01.png"
+            width="112"
+            height="64"
+            alt="Estado 1"
+            loading="lazy"
+            decoding="async"
+          />
+          <img
+            src="frames/kpi-02.png"
+            width="112"
+            height="64"
+            alt="Estado 2"
+            loading="lazy"
+            decoding="async"
+          />
+          <img
+            src="frames/kpi-03.png"
+            width="112"
+            height="64"
+            alt="Estado 3"
+            loading="lazy"
+            decoding="async"
+          />
+          <img
+            src="frames/kpi-04.png"
+            width="112"
+            height="64"
+            alt="Estado 4"
+            loading="lazy"
+            decoding="async"
+          />
+          <img
+            src="frames/kpi-05.png"
+            width="112"
+            height="64"
+            alt="Estado 5"
+            loading="lazy"
+            decoding="async"
+          />
+          <img
+            src="frames/kpi-06.png"
+            width="112"
+            height="64"
+            alt="Estado 6"
+            loading="lazy"
+            decoding="async"
+          />
+        </div>
+
+        <p class="etiqueta" style="margin-top: 24px">Resultado</p>
+        <div class="fila">
+          <div
+            class="nw-sprite-kpi"
+            id="kpi"
+            role="img"
+            aria-label="Facturación mensual: 48.250 euros"
+          ></div>
+          <button id="btn-kpi" class="sec">Volver a reproducir</button>
+        </div>
+      </div>
+
+      <div class="nota">
+        Esta no da vueltas: usa <code>steps(6, jump-none)</code> para enseñar
+        las seis imágenes y <code>forwards</code> para quedarse quieta en la
+        última. Además arranca parada y solo se pone en marcha cuando entra en
+        pantalla, así no gasta recursos mientras nadie la ve.
+      </div>
+
+      <h2>
+        <span class="num">3</span>El logotipo del proyecto, dibujándose solo
+      </h2>
+      <p class="sub">
+        Aquí no hay fotogramas: es el SVG que ya tenemos y el CSS lo va
+        destapando.
+      </p>
+
+      <div class="panel">
+        <div class="fila">
+          <img
+            id="logo2"
+            src="logo-netherwave-anim.svg"
+            width="340"
+            height="91"
+            alt="Logotipo de Netherwave dibujándose"
+            style="border-radius: 8px"
+          />
+          <div>
+            <button id="btn-logo" class="sec">Volver a dibujar</button>
+            <p
+              style="
+                color: var(--nw-texto-suave);
+                font-size: 14px;
+                max-width: 34ch;
+                margin-bottom: 0;
+              "
+            >
+              El dibujo es el de <code>assets/svg/netherwave-logo.svg</code>, el
+              logotipo de José Luis. No he tocado ni un trazo: solo le he
+              añadido los estados clave.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <div class="nota">
+        El truco: la línea se pinta a rayas con <code>stroke-dasharray</code>, y
+        la raya mide justo lo mismo que la línea. Si desplazo esa raya fuera con
+        <code>stroke-dashoffset</code> la línea desaparece; al devolverla a su
+        sitio, parece que se está dibujando a mano. Después entran el nombre y
+        el subtítulo.
+      </div>
+
+      <h2><span class="num">4</span>Sprite vectorial de iconos</h2>
+      <p class="sub">
+        Los seis iconos de la maqueta en un solo archivo. Pasa el ratón por
+        encima.
+      </p>
+
+      <div class="panel">
+        <div class="iconos">
+          <figure>
+            <svg class="nw-icono nw-icono--lg" aria-hidden="true">
+              <use href="#ico-inicio"></use>
+            </svg>
+            <figcaption>Inicio</figcaption>
+          </figure>
+          <figure>
+            <svg class="nw-icono nw-icono--lg" aria-hidden="true">
+              <use href="#ico-clientes"></use>
+            </svg>
+            <figcaption>Clientes</figcaption>
+          </figure>
+          <figure>
+            <svg class="nw-icono nw-icono--lg" aria-hidden="true">
+              <use href="#ico-productos"></use>
+            </svg>
+            <figcaption>Productos</figcaption>
+          </figure>
+          <figure>
+            <svg class="nw-icono nw-icono--lg" aria-hidden="true">
+              <use href="#ico-facturas"></use>
+            </svg>
+            <figcaption>Facturas</figcaption>
+          </figure>
+          <figure>
+            <svg class="nw-icono nw-icono--lg" aria-hidden="true">
+              <use href="#ico-configuracion"></use>
+            </svg>
+            <figcaption>Configuración</figcaption>
+          </figure>
+          <figure>
+            <svg class="nw-icono nw-icono--lg" aria-hidden="true">
+              <use href="#ico-cerrar-sesion"></use>
+            </svg>
+            <figcaption>Cerrar sesión</figcaption>
+          </figure>
+        </div>
+        <p style="margin: 24px 0 0">
+          <button id="btn-girar" class="sec">Simular estado de carga</button>
+        </p>
+      </div>
+
+      <div class="nota">
+        Los seis iconos son los mismos de <code>assets/svg/</code> que ya usa la
+        maqueta. Aquí sólo los he empaquetado en
+        <code>icons-sprite.svg</code> dentro de etiquetas
+        <code>&lt;symbol&gt;</code>, y se llaman con <code>&lt;use&gt;</code>:
+        una petición al servidor en vez de seis. Como llevan el color en un
+        degradado dentro del propio SVG, las microinteracciones son de
+        movimiento y opacidad, no de color.
+      </div>
+
+      <h2><span class="num">5</span>Estados clave sobre una imagen quieta</h2>
+      <p class="sub">
+        La forma más barata: una sola imagen y solo describo cómo empieza y cómo
+        acaba.
+      </p>
+
+      <div class="panel">
+        <div class="fila">
+          <div class="marco" id="marco">
+            <img
+              src="frames/kpi-06.png"
+              width="280"
+              height="160"
+              alt="Tarjeta de facturación mensual"
+              loading="lazy"
+              decoding="async"
+            />
+          </div>
+          <div>
+            <p
+              style="
+                margin: 0 0 12px;
+                color: var(--nw-texto-suave);
+                font-size: 14px;
+                max-width: 34ch;
+              "
+            >
+              Así entran las tarjetas del panel: suben un poco y aparecen. Son
+              dos líneas de CSS sobre una imagen que no se mueve.
+            </p>
+            <button id="btn-entrada" class="sec">
+              Ver animación de entrada
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <div class="nota">
+        Aquí solo se animan <code>transform</code> y <code>opacity</code>. Son
+        las dos propiedades que el navegador puede mover sin rehacer el diseño
+        de la página, que es lo que de verdad cuesta caro y provoca los tirones.
+      </div>
+
+      <h2><span class="num">6</span>Pesos reales de los archivos</h2>
+      <p class="sub">Por qué la hoja de sprites gana al GIF.</p>
+
+      <div class="panel">
+        <table>
+          <thead>
+            <tr>
+              <th>Opción</th>
+              <th>Sincronización (8)</th>
+              <th>Tarjeta KPI (6)</th>
+              <th>Peticiones</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Imágenes PNG sueltas (lo original)</td>
+              <td>49,5 KB</td>
+              <td>75,3 KB</td>
+              <td>8 y 6</td>
+            </tr>
+            <tr>
+              <td>GIF animado</td>
+              <td>16,0 KB</td>
+              <td>21,8 KB</td>
+              <td>1</td>
+            </tr>
+            <tr>
+              <td>WebP animado</td>
+              <td>24,8 KB</td>
+              <td>25,1 KB</td>
+              <td>1</td>
+            </tr>
+            <tr>
+              <td>Hoja de sprites PNG</td>
+              <td>22,2 KB</td>
+              <td>34,8 KB</td>
+              <td>1</td>
+            </tr>
+            <tr>
+              <td class="bien">Hoja de sprites WebP ✔</td>
+              <td class="bien">14,0 KB</td>
+              <td class="bien">16,9 KB</td>
+              <td class="bien">1</td>
+            </tr>
+          </tbody>
+        </table>
+        <p style="margin: 16px 0 0; font-size: 14px">
+          Frente a las imágenes originales sueltas, lo que se entrega ahorra un
+          <strong>72 %</strong> en la secuencia de sincronización y un
+          <strong>78 %</strong>
+          en la de la tarjeta. Comparado solo hoja contra hoja, el WebP ahorra
+          un 37 % y un 51 % respecto al PNG.
+        </p>
+      </div>
+
+      <div class="nota">
+        El GIF de sincronización pesa 16,0 KB, que no está lejos del WebP. Pero
+        sólo admite 256 colores y una transparencia de todo o nada, así que los
+        bordes salen dentados sobre fondos de color. Y además no se puede parar,
+        ni recolorear, ni pausar cuando no se ve. La hoja de sprites pesa menos
+        y encima el control lo tiene el CSS.
+      </div>
+
+      <h2><span class="num">7</span>Accesibilidad y rendimiento</h2>
+      <p class="sub">Lo que no se ve pero se corrige en la revisión.</p>
+
+      <div class="panel">
+        <ul style="margin: 0; padding-left: 20px">
+          <li>
+            <strong>Movimiento reducido.</strong> Si el usuario lo pide en su
+            sistema, <code>prefers-reduced-motion</code> apaga todas las
+            animaciones y cada dibujo se queda en su estado final, nunca a
+            medias.
+          </li>
+          <li>
+            <strong>Sin saltos de maquetación.</strong> Todas las imágenes
+            llevan <code>width</code> y <code>height</code>, así el navegador
+            reserva el hueco antes de descargarlas y la página no pega el salto
+            (el CLS).
+          </li>
+          <li>
+            <strong>Carga diferida.</strong> <code>loading="lazy"</code> y
+            <code>decoding="async"</code> en lo que está más abajo.
+          </li>
+          <li>
+            <strong>Se para cuando no se ve.</strong> La secuencia de la tarjeta
+            arranca pausada y sólo corre al entrar en pantalla.
+          </li>
+          <li>
+            <strong>Texto alternativo.</strong> Los bloques decorativos van con
+            <code>aria-hidden</code> y los que informan llevan
+            <code>role="img"</code> y su etiqueta.
+          </li>
+        </ul>
+      </div>
+
+      <p
+        style="
+          margin: 48px 0 0;
+          color: var(--nw-texto-suave);
+          font-size: 13px;
+          border-top: 1px solid var(--nw-borde);
+          padding-top: 24px;
+        "
+      >
+        Autoría de los recursos y licencias: <code>LICENSES.md</code> en la raíz
+        del repositorio.
+      </p>
+    </div>
+
+    <script>
+      // Interruptor de movimiento, para enseñarlo en la revisión
+      const btnMov = document.getElementById("btn-movimiento");
+      btnMov.addEventListener("click", () => {
+        const apagado =
+          document.documentElement.classList.toggle("sin-movimiento");
+        btnMov.textContent = apagado
+          ? "Encender el movimiento"
+          : "Apagar el movimiento";
+        btnMov.setAttribute("aria-pressed", String(apagado));
+      });
+
+      // Relanzar una animación: quitar la clase, forzar un repintado y volver a ponerla
+      function relanzar(el, clase) {
+        el.classList.remove(clase);
+        void el.offsetWidth; // esto obliga al navegador a enterarse del cambio
+        el.classList.add(clase);
+      }
+
+      // La tarjeta arranca al entrar en pantalla
+      const kpi = document.getElementById("kpi");
+      if ("IntersectionObserver" in window) {
+        new IntersectionObserver(
+          (entradas, obs) => {
+            entradas.forEach((e) => {
+              if (e.isIntersecting) {
+                e.target.classList.add("is-activo");
+                obs.unobserve(e.target);
+              }
+            });
+          },
+          { threshold: 0.4 },
+        ).observe(kpi);
+      } else {
+        kpi.classList.add("is-activo");
+      }
+      document
+        .getElementById("btn-kpi")
+        .addEventListener("click", () => relanzar(kpi, "is-activo"));
+
+      // Volver a dibujar el logo: como la animación va dentro del SVG, se recarga
+      document.getElementById("btn-logo").addEventListener("click", () => {
+        const img = document.getElementById("logo2");
+        img.src = "logo-netherwave-anim.svg?r=" + Date.now();
+      });
+
+      // Animación de entrada
+      document.getElementById("btn-entrada").addEventListener("click", () => {
+        relanzar(document.getElementById("marco"), "nw-entrada");
+      });
+
+      // Estado de carga de los iconos
+      const btnGirar = document.getElementById("btn-girar");
+      btnGirar.addEventListener("click", () => {
+        const iconos = document.querySelectorAll(".iconos .nw-icono");
+        const activo = iconos[0].classList.toggle("nw-icono--girando");
+        iconos.forEach((i) => i.classList.toggle("nw-icono--girando", activo));
+        btnGirar.textContent = activo
+          ? "Parar el estado de carga"
+          : "Simular estado de carga";
+      });
+    </script>
+  </body>
+</html>

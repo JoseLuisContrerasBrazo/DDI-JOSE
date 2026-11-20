@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Configuración General - Netherwave ERP</title>
+  <link rel="stylesheet" href="css/main.css">
+</head>
+
+<body>
+  <div class="app">
+
+    <!-- BARRA LATERAL NAVEGACIÓN -->
+    <aside class="sidebar">
+      <div class="sidebar__brand"><img class="sidebar__logo" src="../assets/svg/netherwave-logo.svg" alt="Netherwave — ERP Business Management"></div>
+      <nav>
+        <ul class="sidebar__nav">
+          <li><a class="sidebar__link" href="index.html"><img class="sidebar__icon" src="../assets/svg/inicio.svg" alt="" aria-hidden="true"><span>Inicio</span></a></li>
+          <li><a class="sidebar__link" href="clientes.html"><img class="sidebar__icon" src="../assets/svg/clientes.svg" alt="" aria-hidden="true"><span>Clientes</span></a></li>
+          <li><a class="sidebar__link" href="productos.html"><img class="sidebar__icon" src="../assets/svg/productos.svg" alt="" aria-hidden="true"><span>Productos</span></a></li>
+          <li><a class="sidebar__link" href="facturas.html"><img class="sidebar__icon" src="../assets/svg/facturas.svg" alt="" aria-hidden="true"><span>Facturas</span></a></li>
+          <li><a class="sidebar__link is-active" href="configuracion.html"><img class="sidebar__icon" src="../assets/svg/configuracion.svg" alt="" aria-hidden="true"><span>Configuración</span></a></li>
+        </ul>
+      </nav>
+      <div class="sidebar__foot">
+        <p class="user__name"><span data-nombre-usuario>José Luis</span> - <span class="user__role">Administrador</span></p>
+        <a class="sidebar__logout" href="inicioSesion.html" id="cerrarSesion"><img class="sidebar__icon" src="../assets/svg/cerrar-sesion.svg" alt="" aria-hidden="true"><span>Cerrar sesión</span></a>
+      </div>
+    </aside>
+
+    <main class="app__body content">
+      <header class="page__head">
+        <div>
+          <p class="page__kicker">/ PANEL DE ADMINISTRACIÓN - V4.8</p>
+          <h1 class="page__title">Configuración general</h1>
+          <p class="page__subtitle">Gestiona las preferencias de la empresa, usuarios, facturación e integraciones.</p>
+        </div>
+      </header>
+
+      <!-- NAVEGACIÓN ENTRE SECCIONES DE CONFIGURACIÓN -->
+      <nav class="tabs tabs--block">
+        <button type="button" class="tabs__item is-active">Empresa</button>
+        <button type="button" class="tabs__item">Usuarios y Permisos</button>
+        <button type="button" class="tabs__item">Impuestos y Divisas</button>
+        <button type="button" class="tabs__item">Seguridad y Notificaciones</button>
+        <button type="button" class="tabs__item">Integraciones API</button>
+      </nav>
+
+      <div class="config__cols">
+
+        <div>
+          <!-- FORMULARIO SECCIÓN DATOS DE EMPRESA -->
+          <section class="panel">
+            <div class="panel__head">
+              <h2 class="panel__title">SECCIÓN 01: Datos de la Empresa</h2>
+            </div>
+            <form class="form--grid">
+              <div class="field">
+                <label class="field__label" for="nombreFiscal">Nombre fiscal *</label>
+                <div class="field__control">
+                  <input class="field__input" type="text" id="nombreFiscal" name="nombreFiscal" value="Netherwave Technologies S.L.">
+                </div>
+              </div>
+              <div class="field">
+                <label class="field__label" for="cifFiscal">CIF / NIF *</label>
+                <div class="field__control">
+                  <input class="field__input" type="text" id="cifFiscal" name="cifFiscal" value="B-89234812">
+                </div>
+              </div>
+              <div class="field field--full">
+                <label class="field__label" for="direccion">Dirección fiscal *</label>
+                <div class="field__control">
+                  <input class="field__input" type="text" id="direccion" name="direccion" value="Paseo de la Castellana 210, Planta 8, 28046 Madrid">
+                </div>
+              </div>
+              <div class="field field--full">
+                <label class="field__label" for="emailFacturacion">Correo de facturación *</label>
+                <div class="field__control">
+                  <input class="field__input" type="email" id="emailFacturacion" name="emailFacturacion" value="facturacion@netherwave.com">
+                </div>
+              </div>
+            </form>
+          </section>
+
+          <!-- FORMULARIO SECCIÓN PREFERENCIAS -->
+          <section class="panel">
+            <div class="panel__head">
+              <h2 class="panel__title">SECCIÓN 02: Preferencias de Facturación y Notificaciones</h2>
+            </div>
+            <form class="options">
+              <div class="option">
+                <label class="check">
+                  <input type="checkbox" checked> Notificar facturas por vencer (Alertas 5 días antes)
+                </label>
+              </div>
+              <div class="option">
+                <label class="check">
+                  <input type="checkbox" checked> Envío automático de facturas al cliente (PDF firmado)
+                </label>
+              </div>
+              <div class="option">
+                <label class="check">
+                  <input type="checkbox" checked> Copia de seguridad diaria en nube
+                </label>
+              </div>
+            </form>
+          </section>
+        </div>
+
+        <!-- DATOS DE RENDIMIENTO DEL SISTEMA -->
+        <section class="panel">
+          <div class="panel__head">
+            <h2 class="panel__title">ESTADO DEL SISTEMA</h2>
+          </div>
+          <div class="mini-stats">
+            <div class="mini-stat">
+              <p class="mini-stat__label">Disponibilidad:</p>
+              <p class="mini-stat__value">99.98% SLA</p>
+            </div>
+            <div class="mini-stat">
+              <p class="mini-stat__label">Almacenamiento:</p>
+              <p class="mini-stat__value">12.4 GB / 50GB</p>
+            </div>
+            <div class="mini-stat">
+              <p class="mini-stat__label">Último Backup:</p>
+              <p class="mini-stat__value">Hoy, 03:00</p>
+            </div>
+          </div>
+        </section>
+
+      </div>
+      <!-- USUARIOS Y PERMISOS (demo de roles): se muestra desde la pestaña "Usuarios y Permisos" -->
+      <div id="panelUsuarios" hidden>
+        <section class="panel panel--flush">
+          <div class="panel__inner">
+            <h2 class="panel__title">Usuarios del sistema</h2>
+            <p class="panel__subtitle">Cada usuario tiene un rol, que decide a qué módulos puede entrar.</p>
+          </div>
+          <div class="table-wrap">
+            <table class="table">
+              <thead>
+                <tr>
+                  <th>USUARIO</th>
+                  <th>CORREO</th>
+                  <th>ROL</th>
+                  <th>ESTADO</th><th>ACCIONES</th>
+                </tr>
+              </thead>
+              <tbody id="nwUsuariosBody"></tbody>
+            </table>
+          </div>
+        </section>
+
+        <section class="panel panel--flush">
+          <div class="panel__inner">
+            <h2 class="panel__title">Permisos por rol</h2>
+            <p class="panel__subtitle">Módulos a los que tiene acceso cada rol.</p>
+          </div>
+          <div class="table-wrap">
+            <table class="table">
+              <thead>
+                <tr>
+                  <th>MÓDULO</th>
+                  <th>ADMINISTRADOR</th>
+                  <th>GERENTE</th>
+                  <th>ADMINISTRACIÓN</th>
+                  <th>ALMACÉN</th>
+                </tr>
+              </thead>
+              <tbody id="nwPermisosBody"></tbody>
+            </table>
+          </div>
+        </section>
+      </div>
+    </main>
+
+  </div>
+
+  <script src="app.js"></script>
+  <script src="roles.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,8 @@
+@use '../abstracts/variables' as *;
+
+// Los tres botones de vista lista de cuadrícula y de sincronizar
+.view-switch {
+  display: flex;
+  gap: $espaciado-xs;
+  margin-left: auto;
+}
