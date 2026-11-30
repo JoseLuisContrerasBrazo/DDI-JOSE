@@ -50,8 +50,8 @@
             </ul>
           </div>
 
-          <button type="button" class="btn btn--ghost" data-export="facturas">Exportar CSV</button>
-          <button type="button" class="btn btn--primary" data-create="factura">+ Crear Factura</button>
+          <button type="button" class="btn btn--ghost" id="btnExportarFacturas"> Exportar CSV </button>
+          <button type="button" class="btn btn--primary" id="btnCrearFacturaOracle"> + Crear Factura </button>
         </div>
       </header>
 
@@ -73,39 +73,9 @@
                 <th>ACCIONES</th>
               </tr>
             </thead>
-            <tbody>
+            <tbody id="facturasTbody">
               <tr>
-                <td><label class="check"><input type="checkbox"></label></td>
-                <td class="is-primary is-strong">#F-2024-00124</td>
-                <td class="is-strong">TechNova Soluciones S.L.</td>
-                <td>14/10/2026</td>
-                <td>14/11/2026</td>
-                <td>1.250,00€</td>
-                <td>262,50€</td>
-                <td class="is-strong">1.512,50€</td>
-                <td><span class="badge badge--success">Cobrada</span></td>
-              </tr>
-              <tr>
-                <td><label class="check"><input type="checkbox"></label></td>
-                <td class="is-primary is-strong">#F-2024-00125</td>
-                <td class="is-strong">Inversiones Alborán S.A.</td>
-                <td>18/10/2026</td>
-                <td>18/11/2026</td>
-                <td>2.100,00€</td>
-                <td>441,00€</td>
-                <td class="is-strong">2.541,00€</td>
-                <td><span class="badge badge--warning">Pendiente</span></td>
-              </tr>
-              <tr class="is-danger-row">
-                <td><label class="check"><input type="checkbox"></label></td>
-                <td class="is-primary is-strong">#F-2024-00126</td>
-                <td class="is-strong">Distribuciones Vértice</td>
-                <td>20/09/2026</td>
-                <td class="is-danger">20/10/2026</td>
-                <td>650,00€</td>
-                <td>136,50€</td>
-                <td class="is-strong">786,50€</td>
-                <td><span class="badge badge--danger">Vencida</span></td>
+                <td colspan="10">Consultando facturas en Oracle...</td>
               </tr>
             </tbody>
           </table>
@@ -115,8 +85,9 @@
 
   </div>
 
-  <script src="app.js"></script>
-  <script src="roles.js"></script>
+<script src="app.js"></script>
+<script src="roles.js"></script>
+<script src="facturas-oracle.js"></script>
 </body>
 
 </html>

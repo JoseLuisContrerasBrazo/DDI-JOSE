@@ -1619,6 +1619,73 @@ app.get("/", (req, res) => {
     res.redirect(302, "/inicioSesion.html");
 });
 
+
+
+/* ==========================================
+   ORACLE - LISTADO DE FACTURAS
+========================================== */
+
+// GET: listar facturas con el nombre del cliente
+app.get("/api/facturas", async (req, res) => {
+    let connection;
+
+    try {
+        connection = await getConnection();
+
+        const result = await connection.execute(`
+            SELECT
+                F.FACTURA_ID,
+                F.NUMERO,
+                F.CLIENTE_ID,
+                C.RAZON_SOCIAL,
+                F.FECHA_EMISION,
+                F.FECHA_VENCIMIENTO,
+                F.BASE_IMPONIBLE,
+                F.TOTAL_IVA,
+                F.TOTAL_FACTURA,
+                F.ESTADO
+            FROM FACTURA F
+            INNER JOIN CLIENTE C
+                ON C.CLIENTE_ID = F.CLIENTE_ID
+            ORDER BY F.FACTURA_ID DESC
+        `);
+
+        const facturas = result.rows.map(row => ({
+            factura_id: row[0],
+            numero: row[1],
+            cliente_id: row[2],
+            cliente: row[3],
+            fecha_emision: row[4],
+            fecha_vencimiento: row[5],
+            base_imponible: row[6],
+            total_iva: row[7],
+            total_factura: row[8],
+            estado: row[9]
+        }));
+
+        res.set("Cache-Control", "no-store");
+
+        res.json({
+            status: "ok",
+            total: facturas.length,
+            facturas
+        });
+
+    } catch (error) {
+        console.error("[Oracle facturas GET]", error);
+
+        res.status(500).json({
+            status: "error",
+            message: "No se pudieron consultar las facturas."
+        });
+
+    } finally {
+        if (connection) await connection.close();
+    }
+});
+
+
+
 // ==========================================
 // ERRORES 404 Y GESTIÓN DE ERRORES
 // ==========================================

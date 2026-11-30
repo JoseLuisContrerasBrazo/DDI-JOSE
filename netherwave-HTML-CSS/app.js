@@ -68,11 +68,7 @@ document.addEventListener("DOMContentLoaded", () => {
       {id:29,ref:"MAT-SOL-02",nombre:"Loza de acerado",detalle:"Loseta para aceras",categoria:"Solerías",precio:9.8,stock:410,imagen:"loza-acerado"},
       {id:30,ref:"MAT-SOL-03",nombre:"Chino lavado",detalle:"Pavimento de árido visto",categoria:"Solerías",precio:15.2,stock:150,imagen:"chino-lavado"}
     ],
-    facturas: [
-      {id:124,numero:"F-2026-00124",cliente:"Construcciones Guadaíra S.L.",fecha:"2026-10-14",vencimiento:"2026-11-14",base:1250,iva:21,estado:"Cobrada",concepto:"Suministro de áridos y cemento"},
-      {id:125,numero:"F-2026-00125",cliente:"Promociones Aljarafe S.A.",fecha:"2026-10-18",vencimiento:"2026-11-18",base:2100,iva:21,estado:"Pendiente",concepto:"Ladrillo y prefabricados de obra"},
-      {id:126,numero:"F-2026-00126",cliente:"Reformas Triana S.L.",fecha:"2026-09-20",vencimiento:"2026-10-20",base:650,iva:21,estado:"Vencida",concepto:"Material de fontanería y solería"}
-    ]
+facturas: []
   };
   const db = {};
   Object.keys(defaults).forEach(k => { db[k]=read(k,defaults[k]); if(localStorage.getItem(`nw_${k}`)===null) save(k,db[k]); });
