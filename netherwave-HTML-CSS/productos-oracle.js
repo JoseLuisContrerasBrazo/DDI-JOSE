@@ -10,11 +10,16 @@ document.addEventListener("DOMContentLoaded", () => {
 
   let productos = [];
 
+  const API_CATEGORIAS = "/api/categorias";
+
+  let categorias = [];
+
   const money = value =>
     new Intl.NumberFormat("es-ES", {
       style: "currency",
       currency: "EUR"
     }).format(Number(value) || 0);
+
 
   const escapeHTML = value =>
     String(value ?? "").replace(/[&<>"']/g, char => ({
@@ -33,6 +38,7 @@ document.addEventListener("DOMContentLoaded", () => {
         ...(options.headers || {})
       }
     });
+
 
     const data = await response.json();
 
@@ -198,8 +204,10 @@ document.addEventListener("DOMContentLoaded", () => {
           </label>
 
           <label class="nw-field">
-            Categoría (ID, opcional)
-            <input name="categoria_id" type="number" min="1">
+            Categoría
+            <select name="categoria_id">
+              <option value="">Sin categoría</option>
+            </select>
           </label>
 
           <label class="nw-field">
@@ -243,6 +251,32 @@ document.addEventListener("DOMContentLoaded", () => {
   document.body.append(modal);
 
   const form = modal.querySelector("#productOracleForm");
+
+  const selectorCategoria = form.elements.categoria_id;
+
+async function cargarCategorias() {
+  try {
+    const data = await request(API_CATEGORIAS);
+
+    categorias = data.categorias || [];
+
+    selectorCategoria.innerHTML = `
+      <option value="">Sin categoría</option>
+      ${categorias.map(categoria => `
+        <option value="${categoria.categoria_id}">
+          ${escapeHTML(categoria.nombre)}
+        </option>
+      `).join("")}
+    `;
+  } catch (error) {
+    console.error("Error cargando categorías:", error);
+
+    selectorCategoria.innerHTML = `
+      <option value="">No se pudieron cargar las categorías</option>
+    `;
+  }
+}
+
   let productoEditando = null;
 
   function cerrarModal() {
@@ -438,4 +472,5 @@ document.addEventListener("DOMContentLoaded", () => {
   }
 
   cargarProductos();
+  cargarCategorias();
 });

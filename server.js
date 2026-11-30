@@ -703,6 +703,609 @@ app.post("/api/movimientos", async (req, res) => {
     }
 });
 
+
+// ==========================================
+// ORACLE - CRUD DE PRODUCTOS
+// ==========================================
+
+// GET: listar productos
+app.get("/api/productos", async (req, res) => {
+    let connection;
+
+    try {
+        connection = await getConnection();
+
+        const result = await connection.execute(`
+            SELECT
+                P.PRODUCTO_ID,
+                P.REFERENCIA,
+                P.NOMBRE,
+                P.DESCRIPCION,
+                P.CATEGORIA_ID,
+                C.NOMBRE AS CATEGORIA_NOMBRE,
+                P.PRECIO_VENTA,
+                P.STOCK_ACTUAL,
+                P.IMAGEN,
+                P.ESTADO
+            FROM PRODUCTO P
+            LEFT JOIN CATEGORIA_PRODUCTO C
+                ON C.CATEGORIA_ID = P.CATEGORIA_ID
+            ORDER BY P.PRODUCTO_ID DESC
+        `);
+
+        const productos = result.rows.map(row => ({
+            producto_id: row[0],
+            referencia: row[1],
+            nombre: row[2],
+            descripcion: row[3],
+            categoria_id: row[4],
+            categoria_nombre: row[5],
+            precio_venta: row[6],
+            stock_actual: row[7],
+            imagen: row[8],
+            estado: row[9]
+        }));
+
+        res.set("Cache-Control", "no-store");
+
+        res.json({
+            status: "ok",
+            total: productos.length,
+            productos
+        });
+
+    } catch (error) {
+        console.error("[Oracle productos GET]", error);
+
+        res.status(500).json({
+            status: "error",
+            message: "No se pudieron consultar los productos."
+        });
+
+    } finally {
+        if (connection) await connection.close();
+    }
+});
+
+
+// POST: crear producto
+app.post("/api/productos", async (req, res) => {
+    let connection;
+
+    try {
+        const {
+            referencia,
+            nombre,
+            descripcion,
+            categoria_id,
+            precio_venta,
+            stock_actual,
+            imagen,
+            estado
+        } = req.body;
+
+        if (typeof referencia !== "string" || !referencia.trim()) {
+            return res.status(400).json({
+                error: "La referencia es obligatoria."
+            });
+        }
+
+        if (typeof nombre !== "string" || !nombre.trim()) {
+            return res.status(400).json({
+                error: "El nombre es obligatorio."
+            });
+        }
+
+        if (!Number.isFinite(Number(precio_venta)) || Number(precio_venta) < 0) {
+            return res.status(400).json({
+                error: "El precio debe ser un número igual o superior a cero."
+            });
+        }
+
+        if (!Number.isInteger(Number(stock_actual)) || Number(stock_actual) < 0) {
+            return res.status(400).json({
+                error: "El stock debe ser un número entero igual o superior a cero."
+            });
+        }
+
+        if (!["ACTIVO", "INACTIVO"].includes(estado)) {
+            return res.status(400).json({
+                error: "El estado debe ser ACTIVO o INACTIVO."
+            });
+        }
+
+        const categoriaId = categoria_id === null || categoria_id === ""
+            ? null
+            : Number(categoria_id);
+
+        if (
+            categoriaId !== null &&
+            (!Number.isSafeInteger(categoriaId) || categoriaId <= 0)
+        ) {
+            return res.status(400).json({
+                error: "La categoría indicada no es válida."
+            });
+        }
+
+        connection = await getConnection();
+
+        await connection.execute(`
+            INSERT INTO PRODUCTO (
+                REFERENCIA,
+                NOMBRE,
+                DESCRIPCION,
+                CATEGORIA_ID,
+                PRECIO_VENTA,
+                STOCK_ACTUAL,
+                IMAGEN,
+                ESTADO
+            ) VALUES (
+                :referencia,
+                :nombre,
+                :descripcion,
+                :categoria_id,
+                :precio_venta,
+                :stock_actual,
+                :imagen,
+                :estado
+            )
+        `, {
+            referencia: referencia.trim(),
+            nombre: nombre.trim(),
+            descripcion: descripcion?.trim() || null,
+            categoria_id: categoriaId,
+            precio_venta: Number(precio_venta),
+            stock_actual: Number(stock_actual),
+            imagen: imagen?.trim() || null,
+            estado
+        }, {
+            autoCommit: true
+        });
+
+        res.status(201).json({
+            status: "ok",
+            message: "Producto creado correctamente."
+        });
+
+    } catch (error) {
+        console.error("[Oracle productos POST]", error);
+
+        if (error.errorNum === 1) {
+            return res.status(409).json({
+                error: "Ya existe un producto con esa referencia."
+            });
+        }
+
+        if (error.errorNum === 2291) {
+            return res.status(400).json({
+                error: "La categoría indicada no existe."
+            });
+        }
+
+        res.status(500).json({
+            error: "No se pudo crear el producto."
+        });
+
+    } finally {
+        if (connection) await connection.close();
+    }
+});
+
+
+// PUT: actualizar producto
+app.put("/api/productos/:id", async (req, res) => {
+    let connection;
+
+    try {
+        const id = Number(req.params.id);
+
+        if (!Number.isSafeInteger(id) || id <= 0) {
+            return res.status(400).json({
+                error: "El identificador del producto no es válido."
+            });
+        }
+
+        const {
+            referencia,
+            nombre,
+            descripcion,
+            categoria_id,
+            precio_venta,
+            stock_actual,
+            imagen,
+            estado
+        } = req.body;
+
+        if (typeof referencia !== "string" || !referencia.trim()) {
+            return res.status(400).json({
+                error: "La referencia es obligatoria."
+            });
+        }
+
+        if (typeof nombre !== "string" || !nombre.trim()) {
+            return res.status(400).json({
+                error: "El nombre es obligatorio."
+            });
+        }
+
+        if (!Number.isFinite(Number(precio_venta)) || Number(precio_venta) < 0) {
+            return res.status(400).json({
+                error: "El precio no es válido."
+            });
+        }
+
+        if (!Number.isInteger(Number(stock_actual)) || Number(stock_actual) < 0) {
+            return res.status(400).json({
+                error: "El stock no es válido."
+            });
+        }
+
+        if (!["ACTIVO", "INACTIVO"].includes(estado)) {
+            return res.status(400).json({
+                error: "El estado no es válido."
+            });
+        }
+
+        const categoriaId = categoria_id === null || categoria_id === ""
+            ? null
+            : Number(categoria_id);
+
+        if (
+            categoriaId !== null &&
+            (!Number.isSafeInteger(categoriaId) || categoriaId <= 0)
+        ) {
+            return res.status(400).json({
+                error: "La categoría indicada no es válida."
+            });
+        }
+
+        connection = await getConnection();
+
+        const result = await connection.execute(`
+            UPDATE PRODUCTO
+            SET
+                REFERENCIA = :referencia,
+                NOMBRE = :nombre,
+                DESCRIPCION = :descripcion,
+                CATEGORIA_ID = :categoria_id,
+                PRECIO_VENTA = :precio_venta,
+                STOCK_ACTUAL = :stock_actual,
+                IMAGEN = :imagen,
+                ESTADO = :estado
+            WHERE PRODUCTO_ID = :id
+        `, {
+            id,
+            referencia: referencia.trim(),
+            nombre: nombre.trim(),
+            descripcion: descripcion?.trim() || null,
+            categoria_id: categoriaId,
+            precio_venta: Number(precio_venta),
+            stock_actual: Number(stock_actual),
+            imagen: imagen?.trim() || null,
+            estado
+        }, {
+            autoCommit: true
+        });
+
+        if (result.rowsAffected === 0) {
+            return res.status(404).json({
+                error: "Producto no encontrado."
+            });
+        }
+
+        res.json({
+            status: "ok",
+            message: "Producto actualizado correctamente."
+        });
+
+    } catch (error) {
+        console.error("[Oracle productos PUT]", error);
+
+        if (error.errorNum === 1) {
+            return res.status(409).json({
+                error: "Ya existe otro producto con esa referencia."
+            });
+        }
+
+        if (error.errorNum === 2291) {
+            return res.status(400).json({
+                error: "La categoría indicada no existe."
+            });
+        }
+
+        res.status(500).json({
+            error: "No se pudo actualizar el producto."
+        });
+
+    } finally {
+        if (connection) await connection.close();
+    }
+});
+
+
+// DELETE: eliminar producto
+app.delete("/api/productos/:id", async (req, res) => {
+    let connection;
+
+    try {
+        const id = Number(req.params.id);
+
+        if (!Number.isSafeInteger(id) || id <= 0) {
+            return res.status(400).json({
+                error: "El identificador del producto no es válido."
+            });
+        }
+
+        connection = await getConnection();
+
+        const result = await connection.execute(`
+            DELETE FROM PRODUCTO
+            WHERE PRODUCTO_ID = :id
+        `, {
+            id
+        }, {
+            autoCommit: true
+        });
+
+        if (result.rowsAffected === 0) {
+            return res.status(404).json({
+                error: "Producto no encontrado."
+            });
+        }
+
+        res.json({
+            status: "ok",
+            message: "Producto eliminado correctamente."
+        });
+
+    } catch (error) {
+        console.error("[Oracle productos DELETE]", error);
+
+        if (error.errorNum === 2292) {
+            return res.status(409).json({
+                error: "No se puede eliminar el producto porque tiene movimientos o facturas asociados."
+            });
+        }
+
+        res.status(500).json({
+            error: "No se pudo eliminar el producto."
+        });
+
+    } finally {
+        if (connection) await connection.close();
+    }
+});
+
+
+// ==========================================
+// CRUD DE CATEGORÍAS
+// ==========================================
+
+// GET: listar categorías
+app.get("/api/categorias", async (req, res) => {
+    let connection;
+
+    try {
+        connection = await getConnection();
+
+        const result = await connection.execute(`
+            SELECT CATEGORIA_ID, NOMBRE, DESCRIPCION
+            FROM CATEGORIA_PRODUCTO
+            ORDER BY CATEGORIA_ID DESC
+        `);
+
+        const categorias = result.rows.map(row => ({
+            categoria_id: row[0],
+            nombre: row[1],
+            descripcion: row[2]
+        }));
+
+        res.json({
+            status: "ok",
+            total: categorias.length,
+            categorias
+        });
+
+    } catch (error) {
+        console.error("[Oracle categorías GET]", error);
+
+        res.status(500).json({
+            error: "No se pudieron obtener las categorías."
+        });
+
+    } finally {
+        if (connection) await connection.close();
+    }
+});
+
+
+// POST: crear categoría
+app.post("/api/categorias", async (req, res) => {
+    let connection;
+
+    try {
+        const nombre = String(req.body.nombre || "").trim();
+        const descripcion = req.body.descripcion
+            ? String(req.body.descripcion).trim()
+            : null;
+
+        if (!nombre || nombre.length > 100) {
+            return res.status(400).json({
+                error: "El nombre es obligatorio y no puede superar 100 caracteres."
+            });
+        }
+
+        if (descripcion && descripcion.length > 250) {
+            return res.status(400).json({
+                error: "La descripción no puede superar 250 caracteres."
+            });
+        }
+
+        connection = await getConnection();
+
+        const result = await connection.execute(`
+            INSERT INTO CATEGORIA_PRODUCTO (NOMBRE, DESCRIPCION)
+            VALUES (:nombre, :descripcion)
+        `, {
+            nombre,
+            descripcion
+        }, {
+            autoCommit: true
+        });
+
+        res.status(201).json({
+            status: "ok",
+            message: "Categoría creada correctamente."
+        });
+
+    } catch (error) {
+        console.error("[Oracle categorías POST]", error);
+
+        if (error.errorNum === 1) {
+            return res.status(409).json({
+                error: "Ya existe una categoría con ese nombre."
+            });
+        }
+
+        res.status(500).json({
+            error: "No se pudo crear la categoría."
+        });
+
+    } finally {
+        if (connection) await connection.close();
+    }
+});
+
+
+// PUT: modificar categoría
+app.put("/api/categorias/:id", async (req, res) => {
+    let connection;
+
+    try {
+        const id = Number(req.params.id);
+        const nombre = String(req.body.nombre || "").trim();
+        const descripcion = req.body.descripcion
+            ? String(req.body.descripcion).trim()
+            : null;
+
+        if (!Number.isSafeInteger(id) || id <= 0) {
+            return res.status(400).json({
+                error: "El identificador de la categoría no es válido."
+            });
+        }
+
+        if (!nombre || nombre.length > 100) {
+            return res.status(400).json({
+                error: "El nombre es obligatorio y no puede superar 100 caracteres."
+            });
+        }
+
+        if (descripcion && descripcion.length > 250) {
+            return res.status(400).json({
+                error: "La descripción no puede superar 250 caracteres."
+            });
+        }
+
+        connection = await getConnection();
+
+        const result = await connection.execute(`
+            UPDATE CATEGORIA_PRODUCTO
+            SET NOMBRE = :nombre,
+                DESCRIPCION = :descripcion
+            WHERE CATEGORIA_ID = :id
+        `, {
+            id,
+            nombre,
+            descripcion
+        }, {
+            autoCommit: true
+        });
+
+        if (result.rowsAffected === 0) {
+            return res.status(404).json({
+                error: "Categoría no encontrada."
+            });
+        }
+
+        res.json({
+            status: "ok",
+            message: "Categoría actualizada correctamente."
+        });
+
+    } catch (error) {
+        console.error("[Oracle categorías PUT]", error);
+
+        if (error.errorNum === 1) {
+            return res.status(409).json({
+                error: "Ya existe una categoría con ese nombre."
+            });
+        }
+
+        res.status(500).json({
+            error: "No se pudo actualizar la categoría."
+        });
+
+    } finally {
+        if (connection) await connection.close();
+    }
+});
+
+
+// DELETE: eliminar categoría
+app.delete("/api/categorias/:id", async (req, res) => {
+    let connection;
+
+    try {
+        const id = Number(req.params.id);
+
+        if (!Number.isSafeInteger(id) || id <= 0) {
+            return res.status(400).json({
+                error: "El identificador de la categoría no es válido."
+            });
+        }
+
+        connection = await getConnection();
+
+        const result = await connection.execute(`
+            DELETE FROM CATEGORIA_PRODUCTO
+            WHERE CATEGORIA_ID = :id
+        `, {
+            id
+        }, {
+            autoCommit: true
+        });
+
+        if (result.rowsAffected === 0) {
+            return res.status(404).json({
+                error: "Categoría no encontrada."
+            });
+        }
+
+        res.json({
+            status: "ok",
+            message: "Categoría eliminada correctamente."
+        });
+
+    } catch (error) {
+        console.error("[Oracle categorías DELETE]", error);
+
+        if (error.errorNum === 2292) {
+            return res.status(409).json({
+                error: "No se puede eliminar la categoría porque tiene productos asociados."
+            });
+        }
+
+        res.status(500).json({
+            error: "No se pudo eliminar la categoría."
+        });
+
+    } finally {
+        if (connection) await connection.close();
+    }
+});
+
+
+
 // ==========================================
 // SERVIDOR - COMPROBACIÓN GENERAL
 // ==========================================
